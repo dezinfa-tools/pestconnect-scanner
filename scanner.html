@@ -324,7 +324,7 @@
   document.getElementById('pageTitle').textContent = TITLE;
 
   // Tik realiai reikalingi formatai (be triukšmingų trumpųjų 1D formatų)
-  const TARGET_FORMATS = ['qr_code', 'code_128', 'code_39', 'data_matrix', 'ean_13'];
+  const TARGET_FORMATS = ['qr_code', 'code_128', 'code_39', 'data_matrix'];
   const TWO_D_FORMATS = new Set(['qr_code', 'data_matrix', 'aztec', 'pdf417']);
 
   let scannedCodes = [];
