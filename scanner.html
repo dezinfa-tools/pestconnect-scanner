@@ -64,20 +64,25 @@
       transform-origin: center center;
     }
 
-    /* Švarus skenavimo langelis (be judančio brūkšnio) */
+    /* Padidintas, griežtas skenavimo langelis (skenuojama TIK šio langelio viduje) */
     .reticle-wrap {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; pointer-events: none;
+      position: absolute; inset: 0;
+      padding: 50px 12px 54px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      pointer-events: none;
     }
     .reticle {
-      width: min(86vw, 350px); height: min(38vw, 170px);
+      width: min(88vw, 380px);
+      height: min(48vw, 220px);
+      max-height: calc(100% - 34px);
       border-radius: 16px; position: relative;
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44);
-      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.52);
+      border: 2px solid rgba(255, 255, 255, 0.78);
       transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
     }
     .reticle::before, .reticle::after {
-      content: ''; position: absolute; width: 28px; height: 28px;
+      content: ''; position: absolute; width: 30px; height: 30px;
       border-color: #FFFFFF; border-style: solid; border-width: 0;
     }
     .reticle::before {
@@ -87,16 +92,16 @@
       bottom: -2px; right: -2px; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 16px;
     }
     .reticle.flash-ok {
-      border-color: #22C55E; transform: scale(1.03);
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44), 0 0 22px rgba(34, 197, 94, 0.75);
+      border-color: #22C55E; transform: scale(1.025);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.52), 0 0 22px rgba(34, 197, 94, 0.75);
     }
     .reticle.flash-dup {
       border-color: #F59E0B;
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44), 0 0 18px rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.52), 0 0 18px rgba(245, 158, 11, 0.65);
     }
     .reticle.flash-err {
       border-color: #EF4444;
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44), 0 0 18px rgba(239, 68, 68, 0.65);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.52), 0 0 18px rgba(239, 68, 68, 0.65);
     }
 
     .focus-ring {
@@ -109,11 +114,11 @@
     .focus-ring.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 
     .scan-hint {
-      margin-top: 12px; font-size: 0.76rem; font-weight: 600; color: #FFFFFF;
-      background: rgba(11, 37, 69, 0.72); padding: 5px 13px; border-radius: 999px;
+      margin-top: 10px; font-size: 0.75rem; font-weight: 600; color: #FFFFFF;
+      background: rgba(11, 37, 69, 0.76); padding: 4px 12px; border-radius: 999px;
     }
 
-    /* Tik 1 mygtukas viršuje dešinėje: žibintuvėlis (rodomas tik jei telefonas palaiko) */
+    /* Žibintuvėlis */
     .torch-btn {
       position: absolute; top: 12px; right: 12px; z-index: 6;
       width: 44px; height: 44px; border-radius: 12px;
@@ -161,10 +166,9 @@
     .drawer {
       background: #F4F7FB; border-top: 1px solid #DCE5F0;
       padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 9px;
-      max-height: 46dvh;
+      max-height: 45dvh;
     }
 
-    /* Paskutinio nuskenuoto kodo kortelė su 1 paspaudimo Atšaukti */
     .last-card {
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       background: #FFFFFF; border: 1.5px solid #BBF7D0; border-left: 4px solid #16A34A;
@@ -194,7 +198,7 @@
     }
 
     .scanned-list {
-      overflow-y: auto; max-height: 112px; display: flex; flex-direction: column; gap: 5px;
+      overflow-y: auto; max-height: 110px; display: flex; flex-direction: column; gap: 5px;
       -webkit-overflow-scrolling: touch;
     }
     .code-chip {
@@ -256,7 +260,7 @@
 
     <div class="reticle-wrap">
       <div class="reticle" id="reticle"></div>
-      <div class="scan-hint">Nukreipkite į QR arba BAR kodą</div>
+      <div class="scan-hint">Kodas turi būti balto rėmelio viduje</div>
     </div>
 
     <div class="zoom-controls" id="zoomControls" onclick="event.stopPropagation()">
@@ -323,7 +327,7 @@
 
   document.getElementById('pageTitle').textContent = TITLE;
 
-  // Tik realiai reikalingi formatai (be triukšmingų trumpųjų 1D formatų)
+  // Pašalintas 'ean_13' (eliminuoja fantominius 13 skaitmenų nuskaitymus nuo Code 128)
   const TARGET_FORMATS = ['qr_code', 'code_128', 'code_39', 'data_matrix'];
   const TWO_D_FORMATS = new Set(['qr_code', 'data_matrix', 'aztec', 'pdf417']);
 
@@ -353,7 +357,6 @@
   let decodeStartedAt = 0;
   let workerTimeouts = 0;
   let schedulerTimer = null;
-  let frameTick = 0;
 
   // 2-kadrų 1D patvirtinimas ir apsauga nuo non-stop pypsėjimo ties tuo pačiu lipduku
   let pauseUntil = 0;
@@ -365,7 +368,6 @@
   let focusTimer = null;
   let audioCtx = null;
 
-  // Atkuriame sesijos kodus (jei ekranas persikrovė)
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -386,7 +388,6 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(scannedCodes)); } catch (e) {}
   }
 
-  // Klausomės sinchronizacijos iš PestConnect.html (ankstesnių sesijų ir DB kodai)
   window.addEventListener('message', (event) => {
     const d = event && event.data;
     if (!d || d.type !== 'PESTCONNECT_SYNC_BLOCKED') return;
@@ -432,7 +433,6 @@
   document.addEventListener('click', unlockAudio, { once: true });
 
   function triggerFeedback(kind) {
-    // kind: 'ok' | 'dup' | 'err' | 'done'
     if (typeof navigator.vibrate === 'function') {
       try {
         if (kind === 'ok') navigator.vibrate(55);
@@ -493,8 +493,101 @@
   }
 
   /**
-   * Foninis ZXing-C++ WebAssembly Worker (niekada nestabdo pagrindinės UI gijos)
+   * Tiksliai apskaičiuoja balto rėmelio (.reticle) koordinates pačiame kameros video kadre,
+   * atsižvelgiant į object-fit: cover ir skaitmeninį priartinimą.
    */
+  function getReticleVideoRect(video) {
+    const vp = document.getElementById('viewport').getBoundingClientRect();
+    const rt = document.getElementById('reticle').getBoundingClientRect();
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+
+    if (!vw || !vh || !vp.width || !vp.height || !rt.width || !rt.height) {
+      return { sx: 0, sy: 0, sw: vw || 1, sh: vh || 1 };
+    }
+
+    const baseScale = Math.max(vp.width / vw, vp.height / vh);
+    const totalScale = baseScale * (digitalZoomFactor || 1);
+    const vpCx = vp.left + vp.width / 2;
+    const vpCy = vp.top + vp.height / 2;
+
+    let x1 = vw / 2 + (rt.left - vpCx) / totalScale;
+    let y1 = vh / 2 + (rt.top - vpCy) / totalScale;
+    let x2 = vw / 2 + (rt.right - vpCx) / totalScale;
+    let y2 = vh / 2 + (rt.bottom - vpCy) / totalScale;
+
+    x1 = Math.max(0, Math.min(vw - 1, Math.floor(x1)));
+    y1 = Math.max(0, Math.min(vh - 1, Math.floor(y1)));
+    x2 = Math.max(x1 + 1, Math.min(vw, Math.ceil(x2)));
+    y2 = Math.max(y1 + 1, Math.min(vh, Math.ceil(y2)));
+
+    return { sx: x1, sy: y1, sw: x2 - x1, sh: y2 - y1 };
+  }
+
+  /**
+   * Iš visų natyvaus detektoriaus rastų kodų atsirenka TIK esančius balto rėmelio viduje.
+   * Jei tame pačiame lipduke mato ir QR, ir Code 128 — prioritetą duoda QR kodui (su klaidų korekcija).
+   */
+  function pickBestDetectionInRoi(results, roi) {
+    if (!Array.isArray(results) || results.length === 0) return null;
+
+    const roiCx = roi.sx + roi.sw / 2;
+    const roiCy = roi.sy + roi.sh / 2;
+    const inside = [];
+
+    for (let i = 0; i < results.length; i++) {
+      const item = results[i];
+      if (!item || !item.rawValue) continue;
+
+      let cx = null, cy = null;
+      if (item.boundingBox && typeof item.boundingBox.x === 'number') {
+        cx = item.boundingBox.x + (item.boundingBox.width || 0) / 2;
+        cy = item.boundingBox.y + (item.boundingBox.height || 0) / 2;
+      } else if (Array.isArray(item.cornerPoints) && item.cornerPoints.length > 0) {
+        let sx = 0, sy = 0;
+        for (let k = 0; k < item.cornerPoints.length; k++) {
+          sx += item.cornerPoints[k].x;
+          sy += item.cornerPoints[k].y;
+        }
+        cx = sx / item.cornerPoints.length;
+        cy = sy / item.cornerPoints.length;
+      }
+
+      // Griežtai tikriname, ar kodo centras patenka į baltą rėmelį
+      if (cx === null || cy === null) continue;
+      if (cx >= roi.sx && cx <= (roi.sx + roi.sw) && cy >= roi.sy && cy <= (roi.sy + roi.sh)) {
+        const is2D = TWO_D_FORMATS.has(String(item.format || '').toLowerCase());
+        const distSq = (cx - roiCx) * (cx - roiCx) + (cy - roiCy) * (cy - roiCy);
+        inside.push({ rawValue: item.rawValue, format: item.format || '', is2D: is2D, distSq: distSq });
+      }
+    }
+
+    if (inside.length === 0) return null;
+
+    inside.sort((a, b) => {
+      if (a.is2D !== b.is2D) return a.is2D ? -1 : 1;
+      return a.distSq - b.distSq;
+    });
+
+    return inside[0];
+  }
+
+  /**
+   * Iškerpa GRIEŽTAI tik balto rėmelio vidų (jokių pikselių už rėmelio ribų).
+   */
+  function grabReticleCanvas(video) {
+    const canvas = document.getElementById('workCanvas');
+    const roi = getReticleVideoRect(video);
+
+    const scale = Math.min(1, 960 / Math.max(roi.sw, roi.sh));
+    canvas.width = Math.max(1, Math.floor(roi.sw * scale));
+    canvas.height = Math.max(1, Math.floor(roi.sh * scale));
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(video, roi.sx, roi.sy, roi.sw, roi.sh, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+
   function startWasmWorker() {
     return new Promise((resolve) => {
       let settled = false;
@@ -504,6 +597,7 @@
       try {
         const workerSrc = `
           const FORMATS = ${JSON.stringify(TARGET_FORMATS)};
+          const TWO_D = new Set(['qr_code', 'data_matrix', 'aztec', 'pdf417']);
           let detector = null;
           let jsQrFn = null;
 
@@ -548,9 +642,13 @@
                 const imgData = new ImageData(data, msg.width, msg.height);
                 if (detector) {
                   const res = await detector.detect(imgData);
-                  if (res && res.length > 0 && res[0].rawValue) {
-                    found = res[0].rawValue;
-                    fmt = res[0].format || '';
+                  if (res && res.length > 0) {
+                    // Prioritetas QR / DataMatrix kodui, jei matomi keli
+                    const preferred = res.find(r => r && r.rawValue && TWO_D.has(String(r.format || '').toLowerCase())) || res.find(r => r && r.rawValue);
+                    if (preferred) {
+                      found = preferred.rawValue;
+                      fmt = preferred.format || '';
+                    }
                   }
                 } else if (jsQrFn) {
                   const r = jsQrFn(data, msg.width, msg.height, { inversionAttempts: 'dontInvert' });
@@ -684,7 +782,7 @@
       }, 350);
 
       document.getElementById('statusSub').textContent = engineReady
-        ? 'Paruošta • Skenuokite kodus'
+        ? 'Paruošta • Skenuokite rėmelyje'
         : 'Ruošiamas skenerio variklis...';
 
       scanningActive = true;
@@ -772,33 +870,6 @@
     video.style.transform = level > 1 ? `scale(${level})` : 'none';
   }
 
-  function grabScanCanvas(video, wider) {
-    const canvas = document.getElementById('workCanvas');
-    const vw = video.videoWidth;
-    const vh = video.videoHeight;
-
-    let fracW = wider ? 0.90 : 0.78;
-    let fracH = wider ? 0.58 : 0.40;
-
-    if (digitalZoomFactor > 1) {
-      fracW = Math.min(1, fracW / digitalZoomFactor);
-      fracH = Math.min(1, fracH / digitalZoomFactor);
-    }
-
-    const sw = Math.max(160, Math.floor(vw * fracW));
-    const sh = Math.max(120, Math.floor(vh * fracH));
-    const sx = Math.floor((vw - sw) / 2);
-    const sy = Math.floor((vh - sh) / 2);
-
-    const scale = Math.min(1, 860 / Math.max(sw, sh));
-    canvas.width = Math.max(1, Math.floor(sw * scale));
-    canvas.height = Math.max(1, Math.floor(sh * scale));
-
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-    return canvas;
-  }
-
   function startScanLoop() {
     if (schedulerTimer) { clearTimeout(schedulerTimer); schedulerTimer = null; }
 
@@ -807,7 +878,6 @@
 
       const now = Date.now();
 
-      // Watchdog: jei kadro dekodavimas užstrigo > 1.5 sek., automatiškai atstatome
       if (decodeInFlight && (now - decodeStartedAt) > 1500) {
         decodeInFlight = false;
         workerTimeouts++;
@@ -819,7 +889,6 @@
         }
       }
 
-      // Jei praėjo 1.2s be jokio kodo kadre -> išvalome „laikymo ant to paties lipduko“ būseną
       if (holdCode && (now - holdLastSeen) > 1200) {
         holdCode = '';
       }
@@ -829,16 +898,24 @@
           video && video.readyState >= 2 && video.videoWidth > 0 &&
           scannedCodes.length < MAX_BATCH_LIMIT) {
 
-        frameTick++;
-
         if (activeEngine === 'native' && nativeDetector) {
           decodeInFlight = true;
           decodeStartedAt = now;
           try {
-            const src = (digitalZoomFactor > 1) ? grabScanCanvas(video, false) : video;
-            const res = await nativeDetector.detect(src);
-            if (res && res.length > 0 && res[0].rawValue) {
-              processRawDetection(res[0].rawValue, res[0].format || '');
+            if (digitalZoomFactor > 1) {
+              // Apkerpame griežtai tik baltą rėmelį
+              const canvas = grabReticleCanvas(video);
+              const res = await nativeDetector.detect(canvas);
+              if (res && res.length > 0) {
+                const pref = res.find(r => r && r.rawValue && TWO_D_FORMATS.has(String(r.format || '').toLowerCase())) || res.find(r => r && r.rawValue);
+                if (pref) processRawDetection(pref.rawValue, pref.format || '');
+              }
+            } else {
+              // Zero-copy ant video + griežtas koordinačių filtras pagal balto rėmelio ribas
+              const roi = getReticleVideoRect(video);
+              const res = await nativeDetector.detect(video);
+              const hit = pickBestDetectionInRoi(res, roi);
+              if (hit) processRawDetection(hit.rawValue, hit.format);
             }
           } catch (e) {} finally {
             decodeInFlight = false;
@@ -847,7 +924,7 @@
           decodeInFlight = true;
           decodeStartedAt = now;
           try {
-            const canvas = grabScanCanvas(video, frameTick % 4 === 0);
+            const canvas = grabReticleCanvas(video);
             const imgData = canvas.getContext('2d', { willReadFrequently: true })
               .getImageData(0, 0, canvas.width, canvas.height);
             scanWorker.postMessage(
@@ -861,10 +938,11 @@
           decodeInFlight = true;
           decodeStartedAt = now;
           try {
-            const canvas = grabScanCanvas(video, frameTick % 4 === 0);
+            const canvas = grabReticleCanvas(video);
             const res = await mainWasmDetector.detect(canvas);
-            if (res && res.length > 0 && res[0].rawValue) {
-              processRawDetection(res[0].rawValue, res[0].format || '');
+            if (res && res.length > 0) {
+              const pref = res.find(r => r && r.rawValue && TWO_D_FORMATS.has(String(r.format || '').toLowerCase())) || res.find(r => r && r.rawValue);
+              if (pref) processRawDetection(pref.rawValue, pref.format || '');
             }
           } catch (e) {} finally {
             decodeInFlight = false;
@@ -873,7 +951,7 @@
       }
 
       if (scanningActive) {
-        const delay = (activeEngine === 'main-wasm') ? 190 : 95;
+        const delay = (activeEngine === 'main-wasm') ? 185 : 90;
         schedulerTimer = setTimeout(step, delay);
       }
     };
@@ -881,12 +959,6 @@
     schedulerTimer = setTimeout(step, 100);
   }
 
-  /**
-   * Apdoroja kameros nuskaitytą reikšmę su:
-   * - min. 6 simbolių filtru
-   * - 2 kadrų patvirtinimu 1D brūkšniniams kodams
-   * - tyla laikant ant to paties lipduko
-   */
   function processRawDetection(rawVal, format) {
     const code = String(rawVal || '').replace(/[\r\n\t\x00-\x1F]/g, '').trim();
     if (code.length < MIN_CODE_LEN) return;
@@ -894,13 +966,11 @@
     const now = Date.now();
     const upper = code.toUpperCase();
 
-    // Jei kamera vis dar laikoma ant to paties lipduko -> tyliai atnaujiname laiką, nepypsime non-stop
     if (upper === holdCode) {
       holdLastSeen = now;
       return;
     }
 
-    // 1D brūkšniniams kodams reikalaujame 2 identiškų kadrų iš eilės per 900 ms
     const is2D = TWO_D_FORMATS.has(String(format || '').toLowerCase());
     if (!is2D) {
       if (pending1D.code !== upper || (now - pending1D.time) > 900) {
@@ -915,9 +985,6 @@
     acceptSerialCode(code, false);
   }
 
-  /**
-   * Momentinis (<0.1ms) dublikatų tikrinimas ir pridėjimas (iš kameros arba rankiniu būdu)
-   */
   function acceptSerialCode(rawCode, isManual) {
     const code = String(rawCode || '').trim();
     if (!code) return;
@@ -930,7 +997,6 @@
 
     const upper = code.toUpperCase();
 
-    // 1. Dublikatas šioje sesijoje (<0.01ms)
     if (scannedSet.has(upper)) {
       triggerFeedback('dup');
       flashReticle('flash-dup');
@@ -938,7 +1004,6 @@
       return;
     }
 
-    // 2. Dublikatas iš ankstesnės sesijos formoje (<0.01ms)
     if (blockedFormSet.has(upper)) {
       triggerFeedback('dup');
       flashReticle('flash-dup');
@@ -946,7 +1011,6 @@
       return;
     }
 
-    // 3. Pajamavime: dublikatas jau esantis DB registre (<0.01ms)
     if (SCAN_MODE === 'receiving' && blockedDbSet.has(upper)) {
       triggerFeedback('err');
       flashReticle('flash-err');
@@ -954,15 +1018,12 @@
       return;
     }
 
-    // Sėkmingas pridėjimas
     scannedCodes.unshift(code);
     scannedSet.add(upper);
     persistSessionCodes();
 
-    // 1 sek. rami pauzė po skenavimo kamera, kad spėtum perkelti prie kito įrenginio
     if (!isManual) pauseUntil = Date.now() + 1000;
 
-    // Gyvas perdavimas į pagrindinį PestConnect langą
     if (window.opener && !window.opener.closed) {
       try {
         window.opener.postMessage({ type: 'PESTCONNECT_SCAN_ITEM', session: SESSION_ID, code: code }, '*');
@@ -1004,7 +1065,6 @@
     }
     persistSessionCodes();
     renderList();
-    // Jei nukrito žemiau 20 vnt. limito — vėl paleidžiame kamerą
     if (scannedCodes.length < MAX_BATCH_LIMIT && !stream) {
       startCamera();
     }
@@ -1036,7 +1096,6 @@
       : `Baigti ir perkelti (${count} / ${MAX_BATCH_LIMIT})`;
     doneBtn.classList.toggle('ready-full', isFull);
 
-    // Paskutinio nuskenuoto kodo kortelė
     const lastCard = document.getElementById('lastCard');
     if (count > 0) {
       document.getElementById('lastCodeText').textContent = scannedCodes[0];
@@ -1119,15 +1178,13 @@
     notifyOpenerReady();
     requestWakeLock();
 
-    // Paleidžiame kamerą iškart, kad vartotojas matytų vaizdą,
-    // o skenavimas prasideda tik pilnai pasiruošus dekodavimo varikliui
     const camPromise = startCamera();
     await initBestEngine();
     await camPromise;
 
     if (scannedCodes.length < MAX_BATCH_LIMIT) {
       document.getElementById('statusSub').textContent = engineReady
-        ? 'Paruošta • Skenuokite kodus'
+        ? 'Paruošta • Skenuokite rėmelyje'
         : 'Dekoderis nepasiekiamas — naudokite rankinį įvedimą';
     }
   })();
