@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>PestConnect QR / BAR Skeneris</title>
+  <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; background: #090d16; color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .app { display: flex; flex-direction: column; height: 100dvh; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid #1e293b;
+      z-index: 10;
+    }
+    .topbar-title { font-weight: 800; font-size: 0.95rem; color: #ffffff; }
+    .topbar-sub { font-size: 0.72rem; color: #94a3b8; }
+    .engine-pill {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: #1e293b; color: #a5b4fc; border: 1px solid #334155;
+    }
+
+    .viewport {
+      position: relative; flex: 1; background: #000; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    video {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    /* Taikiklio rėmelis */
+    .reticle-wrap {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; pointer-events: none;
+    }
+    .reticle {
+      width: min(82vw, 340px); height: min(52vw, 210px);
+      border-radius: 16px; position: relative;
+      box-shadow: 0 0 0 9999px rgba(9, 13, 22, 0.52);
+      border: 2px solid rgba(129, 140, 248, 0.85);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .reticle.flash-ok { border-color: #22c55e; transform: scale(1.03); }
+    .reticle.flash-dup { border-color: #f59e0b; }
+    .laser {
+      position: absolute; left: 10px; right: 10px; top: 50%; height: 2px;
+      background: linear-gradient(90deg, transparent, #ef4444, transparent);
+      box-shadow: 0 0 8px #ef4444;
+      animation: scanline 2.2s ease-in-out infinite;
+    }
+    @keyframes scanline {
+      0%, 100% { transform: translateY(-65px); opacity: 0.6; }
+      50% { transform: translateY(65px); opacity: 1; }
+    }
+    .scan-hint {
+      margin-top: 14px; font-size: 0.78rem; color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.78); padding: 5px 12px; border-radius: 999px;
+    }
+
+    /* Kameros valdymo mygtukai ant vaizdo */
+    .cam-tools {
+      position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 5;
+    }
+    .tool-btn {
+      width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15, 23, 42, 0.75); color: #fff; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .tool-btn.active { background: #f59e0b; color: #0f172a; border-color: #fde68a; }
+    .tool-btn.hidden { display: none; }
+
+    .zoom-bar {
+      position: absolute; bottom: 12px; left: 16px; right: 16px;
+      display: none; align-items: center; gap: 10px;
+      background: rgba(15, 23, 42, 0.78); padding: 7px 12px; border-radius: 999px; z-index: 5;
+    }
+    .zoom-bar input[type="range"] { flex: 1; accent-color: #818cf8; }
+
+    .toast-banner {
+      position: absolute; top: 12px; left: 12px; right: 68px; z-index: 6;
+      padding: 9px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
+      display: none; backdrop-filter: blur(6px);
+    }
+    .toast-ok { background: rgba(22, 163, 74, 0.92); color: #fff; }
+    .toast-dup { background: rgba(217, 119, 6, 0.92); color: #fff; }
+    .toast-err { background: rgba(220, 38, 38, 0.92); color: #fff; }
+
+    /* Apatinis valdymo skydelis */
+    .drawer {
+      background: #0f172a; border-top: 1px solid #1e293b;
+      padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 10px;
+      max-height: 44dvh;
+    }
+    .manual-box { display: flex; gap: 6px; }
+    .manual-box input {
+      flex: 1; padding: 9px 11px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #fff; font-size: 0.9rem;
+    }
+    .manual-box button {
+      padding: 0 13px; border-radius: 8px; border: 1px solid #475569;
+      background: #334155; color: #fff; font-weight: 700; cursor: pointer;
+    }
+
+    .scanned-list {
+      overflow-y: auto; max-height: 125px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .code-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 7px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem;
+    }
+    .code-chip button {
+      background: #7f1d1d; color: #fecaca; border: none; border-radius: 6px;
+      width: 26px; height: 26px; cursor: pointer; font-weight: 700;
+    }
+
+    .done-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 10px;
+      background: #4f46e5; color: #fff; font-size: 1rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+    .done-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="pageTitle">PestConnect Skeneris</div>
+      <div class="topbar-sub" id="statusSub">Paleidžiama kamera...</div>
+    </div>
+    <span class="engine-pill" id="engineBadge">...</span>
+  </div>
+
+  <div class="viewport">
+    <video id="video" playsinline muted autoplay></video>
+
+    <div class="toast-banner" id="scanToast"></div>
+
+    <div class="cam-tools">
+      <button type="button" class="tool-btn hidden" id="torchBtn" onclick="toggleTorch()" title="Prožektorius">🔦</button>
+      <button type="button" class="tool-btn hidden" id="switchCamBtn" onclick="switchCamera()" title="Perjungti objektyvą">🔄</button>
+      <button type="button" class="tool-btn" onclick="document.getElementById('photoInput').click()" title="Nufotografuoti smulkų kodą">📸</button>
+      <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;" onchange="scanFromPhoto(event)">
+    </div>
+
+    <div class="reticle-wrap">
+      <div class="reticle" id="reticle"><div class="laser"></div></div>
+      <div class="scan-hint">Nukreipkite į QR arba BAR kodą</div>
+    </div>
+
+    <div class="zoom-bar" id="zoomBar">
+      <span style="font-size:0.78rem;">🔍</span>
+      <input type="range" id="zoomSlider" min="1" max="4" step="0.1" value="1" oninput="applyZoom(this.value)">
+      <span id="zoomLabel" style="font-size:0.76rem; font-weight:700; min-width:30px;">1.0x</span>
+    </div>
+  </div>
+
+  <div class="drawer">
+    <div class="manual-box">
+      <input type="text" id="manualCodeInp" placeholder="Įvesti kodą ranka (jei lipdukas pažeistas)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addManualCode();}">
+      <button type="button" onclick="addManualCode()">+</button>
+    </div>
+
+    <div class="scanned-list" id="scannedList">
+      <div style="text-align:center; color:#64748b; font-size:0.8rem; padding:8px 0;">Nuskenuoti kodai atsiras čia</div>
+    </div>
+
+    <button type="button" class="done-btn" id="doneBtn" onclick="finishScanning()">
+      Baigti ir perkelti (0)
+    </button>
+  </div>
+</div>
+
+<canvas id="workCanvas" style="display:none;"></canvas>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const SESSION_ID = params.get('session') || '';
+  const TITLE = params.get('title') || 'PestConnect Skeneris';
+  document.getElementById('pageTitle').textContent = TITLE;
+
+  let scannedCodes = [];
+  let stream = null;
+  let videoTrack = null;
+  let torchOn = false;
+  let backCameras = [];
+  let currentCamIdx = 0;
+
+  let nativeDetector = null;
+  let zxingReader = null;
+  let scanningActive = false;
+  let frameCounter = 0;
+  let lastSeenCode = '';
+  let lastSeenTime = 0;
+  let toastTimer = null;
+  let audioCtx = null;
+
+  function playBeep(isDup) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = isDup ? 'triangle' : 'sine';
+      osc.frequency.value = isDup ? 360 : 1180;
+      gain.gain.value = 0.14;
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + (isDup ? 0.14 : 0.09));
+    } catch (e) {}
+    if (navigator.vibrate) try { navigator.vibrate(isDup ? [40, 40, 40] : 55); } catch (e) {}
+  }
+
+  function showToast(msg, cls) {
+    const el = document.getElementById('scanToast');
+    el.textContent = msg;
+    el.className = 'toast-banner ' + cls;
+    el.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
+  }
+
+  function flashReticle(cls) {
+    const r = document.getElementById('reticle');
+    r.classList.add(cls);
+    setTimeout(() => r.classList.remove(cls), 280);
+  }
+
+  async function initDecoderEngine() {
+    // 1. Bandome natyvų aparatinį BarcodeDetector (Android Chrome — greičiausias)
+    if ('BarcodeDetector' in window) {
+      try {
+        const supported = await BarcodeDetector.getSupportedFormats();
+        const wanted = ['qr_code','data_matrix','code_128','code_39','code_93','ean_13','ean_8','upc_a','upc_e','itf','codabar','pdf417','aztec']
+          .filter(f => supported.includes(f));
+        if (wanted.length > 0) {
+          nativeDetector = new BarcodeDetector({ formats: wanted });
+          document.getElementById('engineBadge').textContent = 'NATIVE AI';
+        }
+      } catch (e) { nativeDetector = null; }
+    }
+
+    // 2. Paruošiame universalų ZXing variklį (iOS Safari ir atsarginiam foto dekodavimui)
+    if (window.ZXing && ZXing.MultiFormatReader) {
+      const hints = new Map();
+      const formats = [
+        ZXing.BarcodeFormat.QR_CODE,
+        ZXing.BarcodeFormat.DATA_MATRIX,
+        ZXing.BarcodeFormat.CODE_128,
+        ZXing.BarcodeFormat.CODE_39,
+        ZXing.BarcodeFormat.CODE_93,
+        ZXing.BarcodeFormat.EAN_13,
+        ZXing.BarcodeFormat.EAN_8,
+        ZXing.BarcodeFormat.UPC_A,
+        ZXing.BarcodeFormat.UPC_E,
+        ZXing.BarcodeFormat.ITF,
+        ZXing.BarcodeFormat.CODABAR,
+        ZXing.BarcodeFormat.PDF_417,
+        ZXing.BarcodeFormat.AZTEC
+      ].filter(Boolean);
+      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, formats);
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      zxingReader = new ZXing.MultiFormatReader();
+      zxingReader.setHints(hints);
+      if (!nativeDetector) {
+        document.getElementById('engineBadge').textContent = 'ZXING HD';
+      }
+    }
+  }
+
+  async function startCamera(deviceId) {
+    stopCamera();
+    try {
+      const constraints = {
+        audio: false,
+        video: deviceId
+          ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+          : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+      };
+
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const video = document.getElementById('video');
+      video.srcObject = stream;
+      await video.play();
+
+      videoTrack = stream.getVideoTracks()[0];
+      torchOn = false;
+      document.getElementById('torchBtn').classList.remove('active');
+
+      // Bandome įjungti nuolatinį autofokusavimą
+      try {
+        const caps = videoTrack.getCapabilities ? videoTrack.getCapabilities() : {};
+        if (caps.focusMode && caps.focusMode.includes('continuous')) {
+          await videoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        }
+        // Prožektorius
+        document.getElementById('torchBtn').classList.toggle('hidden', !caps.torch);
+
+        // Priartinimas (Zoom)
+        const zoomBar = document.getElementById('zoomBar');
+        if (caps.zoom && caps.zoom.max > caps.zoom.min) {
+          const slider = document.getElementById('zoomSlider');
+          slider.min = caps.zoom.min;
+          slider.max = Math.min(caps.zoom.max, 5);
+          slider.step = caps.zoom.step || 0.1;
+          slider.value = caps.zoom.min;
+          document.getElementById('zoomLabel').textContent = Number(slider.value).toFixed(1) + 'x';
+          zoomBar.style.display = 'flex';
+        } else {
+          zoomBar.style.display = 'none';
+        }
+      } catch (capErr) {}
+
+      // Nuskaitome galimų galinių kamerų sąrašą (objektyvų perjungimui)
+      if (backCameras.length === 0 && navigator.mediaDevices.enumerateDevices) {
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        const vids = devs.filter(d => d.kind === 'videoinput');
+        const rears = vids.filter(d => /back|rear|environment|wide|macro/i.test(d.label));
+        backCameras = rears.length > 0 ? rears : vids;
+        if (backCameras.length > 1) {
+          document.getElementById('switchCamBtn').classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('statusSub').textContent = 'Kamera aktyvi • Skenuokite kodus iš eilės';
+      scanningActive = true;
+      requestAnimationFrame(scanLoop);
+
+    } catch (err) {
+      document.getElementById('statusSub').textContent = 'Kameros klaida: ' + (err.message || err);
+      showToast('Nepavyko įjungti kameros. Suteikite leidimą naršyklėje arba naudokite 📸 / rankinį įvedimą.', 'toast-err');
+    }
+  }
+
+  function stopCamera() {
+    scanningActive = false;
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
+      stream = null;
+      videoTrack = null;
+    }
+  }
+
+  async function toggleTorch() {
+    if (!videoTrack) return;
+    try {
+      torchOn = !torchOn;
+      await videoTrack.applyConstraints({ advanced: [{ torch: torchOn }] });
+      document.getElementById('torchBtn').classList.toggle('active', torchOn);
+    } catch (e) {
+      torchOn = false;
+      showToast('Šis įrenginys neleidžia valdyti prožektoriaus naršyklėje.', 'toast-err');
+    }
+  }
+
+  async function applyZoom(val) {
+    document.getElementById('zoomLabel').textContent = Number(val).toFixed(1) + 'x';
+    if (!videoTrack) return;
+    try {
+      await videoTrack.applyConstraints({ advanced: [{ zoom: parseFloat(val) }] });
+    } catch (e) {}
+  }
+
+  function switchCamera() {
+    if (backCameras.length < 2) return;
+    currentCamIdx = (currentCamIdx + 1) % backCameras.length;
+    startCamera(backCameras[currentCamIdx].deviceId);
+  }
+
+  async function scanLoop() {
+    if (!scanningActive) return;
+    const video = document.getElementById('video');
+    if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth > 0) {
+      frameCounter++;
+      try {
+        if (nativeDetector) {
+          const results = await nativeDetector.detect(video);
+          if (results && results.length > 0 && results[0].rawValue) {
+            handleDetectedCode(results[0].rawValue);
+          }
+        } else if (zxingReader && frameCounter % 3 === 0) {
+          decodeFrameWithZXing(video, frameCounter % 6 === 0);
+        }
+      } catch (e) {}
+    }
+    setTimeout(() => { if (scanningActive) requestAnimationFrame(scanLoop); }, nativeDetector ? 90 : 120);
+  }
+
+  function decodeFrameWithZXing(video, fullFrame) {
+    const canvas = document.getElementById('workCanvas');
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+
+    let sx = 0, sy = 0, sw = vw, sh = vh;
+    if (!fullFrame) {
+      // Centrinis apkarpymas greitesniam ir tikslesniam 1D/QR nuskaitymui
+      sw = Math.floor(vw * 0.78);
+      sh = Math.floor(vh * 0.56);
+      sx = Math.floor((vw - sw) / 2);
+      sy = Math.floor((vh - sh) / 2);
+    }
+
+    const scale = Math.min(1, 900 / Math.max(sw, sh));
+    canvas.width = Math.max(1, Math.floor(sw * scale));
+    canvas.height = Math.max(1, Math.floor(sh * scale));
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+    try {
+      const source = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
+      const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(source));
+      const res = zxingReader.decode(bitmap);
+      if (res && res.getText()) {
+        handleDetectedCode(res.getText());
+      }
+    } catch (notFound) {}
+  }
+
+  // Foto skenavimas smulkiems / blizgiems brūkšniniams kodams
+  async function scanFromPhoto(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+
+    showToast('Analizuojama nuotrauka...', 'toast-dup');
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    img.onload = async () => {
+      try {
+        if (nativeDetector) {
+          const res = await nativeDetector.detect(img);
+          if (res && res.length > 0 && res[0].rawValue) {
+            handleDetectedCode(res[0].rawValue);
+            return;
+          }
+        }
+        if (zxingReader) {
+          const canvas = document.getElementById('workCanvas');
+          const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+          canvas.width = Math.floor(img.width * scale);
+          canvas.height = Math.floor(img.height * scale);
+          canvas.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, canvas.width, canvas.height);
+          const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(canvas)));
+          const res = zxingReader.decode(bitmap);
+          if (res && res.getText()) {
+            handleDetectedCode(res.getText());
+            return;
+          }
+        }
+        showToast('Nuotraukoje kodo rasti nepavyko. Pabandykite arčiau arba su prožektoriumi.', 'toast-err');
+      } catch (e) {
+        showToast('Nuotraukoje kodo rasti nepavyko.', 'toast-err');
+      }
+    };
+  }
+
+  function handleDetectedCode(raw) {
+    const code = String(raw || '').trim();
+    if (!code) return;
+
+    const now = Date.now();
+    if (code === lastSeenCode && (now - lastSeenTime) < 1800) return;
+    lastSeenCode = code;
+    lastSeenTime = now;
+
+    if (scannedCodes.some(c => c.toUpperCase() === code.toUpperCase())) {
+      playBeep(true);
+      flashReticle('flash-dup');
+      showToast('Jau nuskenuota: ' + code, 'toast-dup');
+      return;
+    }
+
+    scannedCodes.unshift(code);
+    playBeep(false);
+    flashReticle('flash-ok');
+    showToast('✓ Nuskenuota: ' + code, 'toast-ok');
+    renderList();
+
+    // Gyvai siunčiame atgal į PestConnect formą
+    if (window.opener && !window.opener.closed) {
+      try {
+        window.opener.postMessage({ type: 'PESTCONNECT_SCAN_ITEM', session: SESSION_ID, code: code }, '*');
+      } catch (e) {}
+    }
+  }
+
+  function addManualCode() {
+    const inp = document.getElementById('manualCodeInp');
+    const val = inp.value.trim();
+    if (!val) return;
+    inp.value = '';
+    handleDetectedCode(val);
+  }
+
+  function removeCode(idx) {
+    scannedCodes.splice(idx, 1);
+    renderList();
+  }
+
+  function renderList() {
+    const el = document.getElementById('scannedList');
+    document.getElementById('doneBtn').textContent = `Baigti ir perkelti (${scannedCodes.length})`;
+
+    if (scannedCodes.length === 0) {
+      el.innerHTML = '<div style="text-align:center; color:#64748b; font-size:0.8rem; padding:8px 0;">Nuskenuoti kodai atsiras čia</div>';
+      return;
+    }
+    el.innerHTML = scannedCodes.map((c, idx) => `
+      <div class="code-chip">
+        <span>${scannedCodes.length - idx}. ${c.replace(/[<>&"]/g, '')}</span>
+        <button type="button" onclick="removeCode(${idx})">×</button>
+      </div>
+    `).join('');
+  }
+
+  async function finishScanning() {
+    stopCamera();
+    const codesOrdered = [...scannedCodes].reverse();
+
+    if (window.opener && !window.opener.closed) {
+      try {
+        window.opener.postMessage({ type: 'PESTCONNECT_SCAN_DONE', session: SESSION_ID, codes: codesOrdered }, '*');
+        window.close();
+        return;
+      } catch (e) {}
+    }
+
+    // Atsarginis kelias (jei naršyklė neatlaikė window.opener ryšio)
+    if (codesOrdered.length > 0 && navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(codesOrdered.join('\n'));
+        alert(`Nukopijuota ${codesOrdered.length} kodų!\n\nGrįžkite į Dezinfa PestConnect langą ir paspauskite „📋 Įklijuoti nuskenuotus kodus“.`);
+      } catch (e) {
+        alert('Grįžkite į Dezinfa PestConnect langą.');
+      }
+    }
+    window.close();
+  }
+
+  (async function boot() {
+    await initDecoderEngine();
+    await startCamera(null);
+  })();
+</script>
+</body>
+</html>
