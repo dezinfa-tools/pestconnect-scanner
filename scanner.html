@@ -3,44 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0B2545">
+  <meta name="theme-color" content="#F4F7FB">
   <title>PestConnect Skeneris</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; height: 100%; background: #071527; color: #f8fafc;
+      margin: 0; padding: 0; height: 100%; background: #F4F7FB; color: #0B2545;
       font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
       overflow: hidden;
       overscroll-behavior: none;
     }
     .app { display: flex; flex-direction: column; height: 100dvh; }
 
+    /* Šviesi viršutinė juosta */
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 14px; background: #0B2545; border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 14px; background: #FFFFFF; border-bottom: 1px solid #DCE5F0;
       z-index: 10;
     }
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 34px; height: 34px; border-radius: 9px; background: #ffffff;
-      padding: 3px; display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      width: 34px; height: 34px; border-radius: 9px; background: #F4F7FB;
+      border: 1px solid #DCE5F0; padding: 3px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .topbar-title {
-      font-weight: 800; font-size: 0.94rem; color: #ffffff;
+      font-weight: 800; font-size: 0.94rem; color: #0B2545;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .topbar-sub { font-size: 0.72rem; color: #cbd5e1; }
+    .topbar-sub { font-size: 0.72rem; color: #64748B; font-weight: 500; }
     .count-pill {
-      font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.24);
-      white-space: nowrap;
+      font-size: 0.8rem; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      background: #E8EFF8; color: #0B2545; border: 1px solid #CBD8E8; white-space: nowrap;
+    }
+    .count-pill.full {
+      background: #DCFCE7; color: #166534; border-color: #86EFAC;
     }
 
+    /* Progreso linija (X / 20) */
+    .progress-track {
+      height: 4px; background: #E2E8F0; width: 100%; flex-shrink: 0;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: #007CC5; transition: width 0.2s ease;
+    }
+    .progress-fill.full { background: #16A34A; }
+
+    /* Kameros zona */
     .viewport {
-      position: relative; flex: 1; background: #000; overflow: hidden;
+      position: relative; flex: 1; background: #0F172A; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       touch-action: manipulation;
     }
@@ -51,21 +64,21 @@
       transform-origin: center center;
     }
 
-    /* Švarus skenavimo langelis (pritaikytas horizontaliems BAR+QR lipdukams) */
+    /* Švarus skenavimo langelis (be judančio brūkšnio) */
     .reticle-wrap {
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; pointer-events: none;
     }
     .reticle {
-      width: min(88vw, 360px); height: min(40vw, 175px);
+      width: min(86vw, 350px); height: min(38vw, 170px);
       border-radius: 16px; position: relative;
-      box-shadow: 0 0 0 9999px rgba(7, 21, 39, 0.54);
-      border: 2px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44);
+      border: 2px solid rgba(255, 255, 255, 0.72);
       transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
     }
     .reticle::before, .reticle::after {
       content: ''; position: absolute; width: 28px; height: 28px;
-      border-color: #ffffff; border-style: solid; border-width: 0;
+      border-color: #FFFFFF; border-style: solid; border-width: 0;
     }
     .reticle::before {
       top: -2px; left: -2px; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 16px;
@@ -74,118 +87,147 @@
       bottom: -2px; right: -2px; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 16px;
     }
     .reticle.flash-ok {
-      border-color: #22c55e;
-      transform: scale(1.03);
-      box-shadow: 0 0 0 9999px rgba(7, 21, 39, 0.54), 0 0 24px rgba(34, 197, 94, 0.7);
+      border-color: #22C55E; transform: scale(1.03);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44), 0 0 22px rgba(34, 197, 94, 0.75);
     }
     .reticle.flash-dup {
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 9999px rgba(7, 21, 39, 0.54), 0 0 18px rgba(245, 158, 11, 0.55);
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44), 0 0 18px rgba(245, 158, 11, 0.65);
+    }
+    .reticle.flash-err {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.44), 0 0 18px rgba(239, 68, 68, 0.65);
     }
 
     .focus-ring {
-      position: absolute; width: 58px; height: 58px; border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      position: absolute; width: 56px; height: 56px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.92);
       transform: translate(-50%, -50%) scale(1.25);
       opacity: 0; pointer-events: none; z-index: 5;
-      transition: transform 0.22s ease-out, opacity 0.22s ease-out;
+      transition: transform 0.2s ease-out, opacity 0.2s ease-out;
     }
-    .focus-ring.show {
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 1;
-    }
+    .focus-ring.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 
     .scan-hint {
-      margin-top: 12px; font-size: 0.76rem; color: #e2e8f0;
-      background: rgba(11, 37, 69, 0.84); padding: 5px 13px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.14);
+      margin-top: 12px; font-size: 0.76rem; font-weight: 600; color: #FFFFFF;
+      background: rgba(11, 37, 69, 0.72); padding: 5px 13px; border-radius: 999px;
     }
 
-    /* Kameros mygtukai (Žibintuvėlis, Objektyvas, Garsas) */
-    .cam-tools {
-      position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 6;
+    /* Tik 1 mygtukas viršuje dešinėje: žibintuvėlis (rodomas tik jei telefonas palaiko) */
+    .torch-btn {
+      position: absolute; top: 12px; right: 12px; z-index: 6;
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.92); color: #0B2545;
+      font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
-    .tool-btn {
-      width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(11, 37, 69, 0.84); color: #fff; font-size: 1.18rem;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .tool-btn.active { background: #f59e0b; color: #0B2545; border-color: #fde68a; }
-    .tool-btn.hidden { display: none; }
+    .torch-btn.active { background: #F59E0B; color: #FFFFFF; border-color: #FDE68A; }
+    .torch-btn.hidden { display: none; }
 
     /* Greitas priartinimas 1x / 2x / 3x */
     .zoom-controls {
-      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(11, 37, 69, 0.9); padding: 5px 6px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.2); z-index: 6;
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(255, 255, 255, 0.92); padding: 4px; border-radius: 999px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22); z-index: 6;
     }
     .zoom-btn {
-      border: none; background: transparent; color: #cbd5e1;
-      font-size: 0.84rem; font-weight: 800; padding: 7px 14px; border-radius: 999px;
+      border: none; background: transparent; color: #334155;
+      font-size: 0.82rem; font-weight: 800; padding: 6px 14px; border-radius: 999px;
       cursor: pointer; transition: background-color 0.12s ease, color 0.12s ease;
     }
-    .zoom-btn.active { background: #ffffff; color: #0B2545; }
+    .zoom-btn.active { background: #0B2545; color: #FFFFFF; }
 
     .toast-banner {
-      position: absolute; top: 12px; left: 12px; right: 68px; z-index: 7;
-      padding: 9px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
-      display: none;
+      position: absolute; top: 12px; left: 12px; right: 66px; z-index: 7;
+      padding: 9px 12px; border-radius: 10px; font-size: 0.83rem; font-weight: 700;
+      display: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
-    .toast-ok { background: rgba(22, 163, 74, 0.95); color: #fff; }
-    .toast-dup { background: rgba(217, 119, 6, 0.95); color: #fff; }
-    .toast-err { background: rgba(220, 38, 38, 0.95); color: #fff; }
+    .toast-ok { background: #16A34A; color: #FFFFFF; }
+    .toast-dup { background: #D97706; color: #FFFFFF; }
+    .toast-err { background: #DC2626; color: #FFFFFF; }
 
-    .drawer {
-      background: #0B2545; border-top: 1px solid rgba(255,255,255,0.14);
-      padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 10px;
-      max-height: 43dvh;
+    /* Pasiekto 20/20 limito perdanga */
+    .limit-overlay {
+      position: absolute; inset: 0; z-index: 8;
+      background: rgba(244, 247, 251, 0.96); color: #0B2545;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
     }
+    .limit-overlay.show { display: flex; }
+
+    /* Šviesus apatinis rezultatų skydelis */
+    .drawer {
+      background: #F4F7FB; border-top: 1px solid #DCE5F0;
+      padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 9px;
+      max-height: 46dvh;
+    }
+
+    /* Paskutinio nuskenuoto kodo kortelė su 1 paspaudimo Atšaukti */
+    .last-card {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: #FFFFFF; border: 1.5px solid #BBF7D0; border-left: 4px solid #16A34A;
+      border-radius: 10px; padding: 8px 11px;
+    }
+    .last-card.show { display: flex; }
+    .last-label { font-size: 0.68rem; text-transform: uppercase; font-weight: 700; color: #166534; }
+    .last-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.96rem; font-weight: 800; color: #0B2545; word-break: break-all;
+    }
+    .undo-btn {
+      background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA;
+      border-radius: 8px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+
     .manual-box { display: flex; gap: 6px; }
     .manual-box input {
-      flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.09); color: #fff; font-size: 0.9rem;
+      flex: 1; padding: 10px 12px; border-radius: 9px; border: 1px solid #CBD5E1;
+      background: #FFFFFF; color: #0B2545; font-size: 0.9rem;
     }
-    .manual-box input::placeholder { color: #94a3b8; }
+    .manual-box input:focus { outline: none; border-color: #0B2545; }
     .manual-box button {
-      padding: 0 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(255,255,255,0.14); color: #fff; font-weight: 800; font-size: 1.05rem; cursor: pointer;
+      padding: 0 15px; border-radius: 9px; border: 1px solid #CBD5E1;
+      background: #FFFFFF; color: #0B2545; font-weight: 800; font-size: 1.1rem; cursor: pointer;
     }
 
     .scanned-list {
-      overflow-y: auto; max-height: 122px; display: flex; flex-direction: column; gap: 6px;
+      overflow-y: auto; max-height: 112px; display: flex; flex-direction: column; gap: 5px;
       -webkit-overflow-scrolling: touch;
     }
     .code-chip {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 8px; padding: 7px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem;
+      background: #FFFFFF; border: 1px solid #DCE5F0; border-radius: 8px; padding: 7px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; color: #0B2545;
     }
     .code-chip button {
-      background: rgba(220, 38, 38, 0.85); color: #ffffff; border: none; border-radius: 6px;
-      width: 26px; height: 26px; cursor: pointer; font-weight: 700;
+      background: #FEE2E2; color: #DC2626; border: none; border-radius: 6px;
+      width: 26px; height: 26px; cursor: pointer; font-weight: 800;
     }
 
     .done-btn {
       width: 100%; padding: 14px; border: none; border-radius: 10px;
-      background: #007CC5; color: #fff; font-size: 1rem; font-weight: 800;
-      cursor: pointer; box-shadow: 0 4px 12px rgba(0, 124, 197, 0.35);
+      background: #0B2545; color: #FFFFFF; font-size: 0.98rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(11, 37, 69, 0.22);
     }
+    .done-btn.ready-full { background: #16A34A; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3); }
     .done-btn:active { transform: scale(0.98); }
 
+    /* Atsarginio kopijavimo langas */
     .backup-overlay {
-      position: fixed; inset: 0; background: rgba(7, 21, 39, 0.94); z-index: 99;
+      position: fixed; inset: 0; background: rgba(244, 247, 251, 0.97); z-index: 99;
       display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 20px; text-align: center;
     }
     .backup-card {
-      background: #0B2545; border: 1px solid rgba(255,255,255,0.2); border-radius: 14px;
-      padding: 22px; width: 100%; max-width: 400px;
+      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 14px;
+      padding: 22px; width: 100%; max-width: 400px; box-shadow: 0 10px 28px rgba(11, 37, 69, 0.12);
     }
     .backup-textarea {
-      width: 100%; height: 130px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
-      background: #071527; color: #fff; padding: 10px; font-family: monospace; font-size: 0.85rem;
+      width: 100%; height: 130px; border-radius: 8px; border: 1px solid #CBD5E1;
+      background: #F8FAFC; color: #0B2545; padding: 10px; font-family: monospace; font-size: 0.86rem;
       margin: 12px 0;
     }
   </style>
@@ -197,11 +239,12 @@
       <div class="brand-logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABUCAYAAAB9czKDAAAkrklEQVR42u1dd5xU1fX/nnvvezNb6UsVW6IGjeW3xoLosIbYNQactQBSJAsklqixJxmeiS3+1ICVFUFFLDsK1ggqZcQaWY0KaywoTYFlKdtn3rv3nt8fM4NL30Uwwfzu57Mfyrx9777Tz/ece4bwvS+maLRUVFf3ofS/523yaUNDA+Xnn8HAPBQVFXE8XmEBYvz/+i40Z4pEIgqA2Mk7iEgkomKxmPihkYZ2581jsZjwqqoI8bjJ/t/Ya2/psHTVsp+kkqmD2JheALpZIE8IghIiSPr+GiXl6pDrLnfc8Jc9i3osuf/W69a3uKuIRqso3uKe/8+AbZiZLJEuvPz6nqtXV5+ZTCXPDLT5GYAuECKjHC2sCwNElN4VA2wNAFrjuOqDsOu+kp/f7qXp5Xf+K8sIYBzv6eZplzMgGo3KLOEHXXTpoevqai/x/SDKgtpZY2GtAVurAWiABSAkwJl9EAMwAFsQEZgdEkIIISGkAIwJXNd9Kb8g728vTrk/sfnz/usZkCXGRZde1/WrVStvTKZSI5jIMUEAMAcgsgyEpFQQQgBgmEAbKaVhMKy1jlSKQARmhtUG1lpDgGFiAZCSSkGSQMhVjxd1a3fFkxMmrI5EIiqRSOj/ZgZQ5seeOuTXg+obm8ZbRs/ATwFEGmAQCaWUA2aTcpSar4SaGwqF3gtMaknPoq5BEGheW9sYVoq7p1LBQX4QHGW1OcES9mcGtA4AQBODGEzKDQlFtDTXDQ+d9dSk+XsqE2iX3CMWI/I8WxIddnNKm+uCwAcza2IQCFK5LmDtylDYLS8q6PT4U5Pu/Kw1N54yZUr4mXnvHdfQ2Djc9/1SJnJ14FsiAgOWSChHKb9TYUH0+UcfeH5PZALtKsk/9pfnPyykGuankprAgplZKkcKomRuOHzXXkXd7ppy9y1rWoSVoqioiON9+nCsxQ2rqqqourqa0jnAt7Z90KjfHbx2w/o/+Too1VqDLRsCAEFSKZVql5vz85cff+jNPc0nfBcGUDQaFfF43Bx9ZumjUrlDdSoZgEgxwzohVzpSzC/qWPjbePm9HwNAJBJR/fv3t57n2bY8AwCyRD39wtG/qq1vuFsb29NobQhMEEK4jlOzX1HR4Y9OvOsbxGKE1j9jz2RAVt37Dxp6n295rPaTAQAFEDuuK8Ih97bXnph8PRHZzLUmHVzufE5RVZWO/y8cfXnPr9bUPKGtOV4HvgYIUinlKvna/OnTfnHOOefsMVqwUwzIqvnJ540c0+D79wepZACQAhELISjHcUbNfWbqZAAUi8XI24XSmGV8LBYLz/7w8woLOjMIUhoAXDescsOhMa8+8dDEPcUU0c5Ioud5PLDs4gNXVa/7IAi0Q2ACiIUUQgk5+I1npz1RXFzsVFZW6u8i9TsSgDvuuCPn2fnvvxpYe5wxgSYS0pFy3cH7dz+o/M4716YfTZzVnurqagKARCJhgRgAL3u/jZ+10UT+GzQgFhN04432+F9dMM/XNmKN1gzAdV3lKvmbufFH7y8uK3Mqy8uD3bnxLBOGjLmyaMmqlZWBNj3Z2kC5rpvjyL/Ojj96zSmnnBKaOXOmvxNCQJFIRCbmzTOg3Ztp08689BnDxgxaX1f/tJ9KGkDAcV0ZVnLCnKcfvay4uMyprNy9xN/cHJ0+dNTJG+qbZ/qBrwkQSqn6/Xvtvf/Ue29dSwBKx16xV219w+F+kDpCB/YAa3VPP9AKIIRd14LwtZBySUiKfxbmtX//6Yfu+oJbvnNFhd1djGirBghmxgkDh1QG2hxmrdEkpOMq+fGQGy4vHn3bbRbxuN0dZmeHwcDAoVNTxgwxQeBL13HzQu5dSqpFTankcK31ESCRB6QzbOZNLQyRSGNQANgYXzmqMhxyn967c+eKSXf/dcXuhDxEW6QfgD1zyOgSw3y4McYys5SCbKcO7UePPvLIILoRUvv+Vv/+/S0A2qtXjxsEuBkEx/i+bWxOXl7X1DzJD3S/INB5QeCnAj8V6MBna20a7GOGNQY6CBD4qSDwUylttBME+tjGZOqOT5avWFhSOuJv0bJLe2eIL8BM/xYGZFd9smkkA0wErRxXKCmfenbyvW9HIhG10xISiwnE5irE5ipUVLQA53a8PM+z0WhUTJ1w2zJHqaek4xATWa2NCYJUymjNUik4biikHMdRSjUqKb601vwTjI9d110upah3HMdxQqGQVA4ZozlIpVJBELRL+v5lK6vXfnDSeSMvIcCC0k59VzFAtdZUxeNxU3bNNe0+/mTJScYyMbMDsO7UvuPNAKh///42kUjshDetkPBKDbBZ5BGLiTYmU1RYWPBAzbr1w8CWSUillCvZWl858k1HOjNzQ85b7Tp1Xnz5kIE1Rx55ZEAA5sydG54445V2dXUb9g9SqWP8VHCyT4gQiZAOfOgglTKgjkw0IXLOhb/o0r3dRZ7nrdlVJolaa37i8bg5ZfDIk+oak7MC3w+kchxH0uz5Mx4fkNEku1OS73m25J43917WlBOpC2xelzB9tWivxa9SaakBM7XB+REzU7+zL/gQyjkERq/OCYUmd+hQ+Ej8gfGfbuPdt3rvgWVXHLR+w9pfp1KpUQxRqLWvicHSDTmK6FPlitPnPvXo4l3BhFapUjZGTvn+cVnMXkiJkHKezoRsbVfJGAvyPHvAzW/9rmq983Gtpkcs5H1rkvRyr8/3ebd4woKDQMRopbpHo1FBRDYnFH44J+SWH9R778Nee2rK9Rnii0gkoqLRqMzY8JbEJzBTNBqV2bLp9PI7/zW34pEru/XodkQo5FQ4TkiByNG+7wfGHNjc7M8uOffC/ePxuPmu5qhNGtBv4AXPGYOzdBAYJSW6d+x8yPRH7vlXJjlrvQZUVEiUlpoDb33znPVUGA8aNgBsNWWiFMotVGHT9OVxXUP/Ey8rrsuEKq3SBCIgW2TbCexpY7I5b948kUVWT7pgVFljY9M92hqHjfWFo1wp6LP9evTuO/XeW9dlAcmdYYBszUVVVVUgIux1wCFXG8vdiSCEoCWDfn70n1988UWbSCTaFvlUVIABcZPd9zHfoIhMYIhIgSCISLCf8jmnXee1TU3LN5zQ+z2gv0Likda/YDQqsWgRlo4Y0fa9pTNlXrp0qc1It5zz4oz3Dj7y2HdTKf9MEPLYWJ+kLKpvqv+fJVUfTq2qqhJVVVW8u0wQAeC/vfRSiBmdmQ1ISIBoyejRowOkw9O22X0iPmPfs7sz40AESQHaVBCISFgTsDE4bqf0Oh7fJRms53k2kUjo4rIyZ+a08ldyXXmWcpwUE5T2A99YDBhw3kW/j8fjJtpWOrQ1DH3j2UTYwuZkLWdO2E1mXrZtTxw3jgHAFRQAMKCtO0ISggH4/wmAWWV5eVBcVubMeWba/Pyc0K9d1xVETIHvm2Qy6V0w9nf7xeNxuzP+oNW/sHTZCrbGMohAREj5uj7jH9rodYgRY/HshYdXC6IF5OYS2LasYjEzWxJShBwx6z8FtawsLw+Ki4udWY9PnuoI8ah0XAew2hJyVqxecxMArqqqot3GgM0Xb9JP0sZVFScG0CnHud6BtuzkOtn7MTOJws5ujl/3+gX7FUxPh6olu7XMyADNjUQUA5IByZGIim2FNpVnnGEAiJ/8uOfvBHM1SDjaD4w29pzSMZcesjNRUasvzgmpXdeVFi81iMXEwquPfrur0qflKFoklSJmssoJNefbxmmH7l94tld6iJ81WbuT+ARwSSKhCTAEGEoktAdY3pw+nmcjkYi4/9Zb1+fm5vyvclwBYg0Sas3a9aMBYN68ebuYAdGoQDQqv160uhnfReq39HAWMRYfXXvcrK/7Nhzes0PoYjcvX3QvUGcsve6oIS8NPnQ90KZEbKeJv2DBAqehb2RU3SH/80TtT4+Y0XBU39jywYN70VaYkKnsUZ8D9noQVtcQhKt1gFQqGDTyqqsKioqKuC1QitghABePG8Tj5sDjf3SQECK8BZT4nZhAtk9soUslJdpl8y9BBM3+MsRYoILl7ux640xDwYaxYzv8+KLRs/Nqah4MNzedF25qPjtv/YZxHT9YWFkbGXBMmgmbmBWORCJyvOdtcB31tHIcYmt8CNl9dXVdcTweN5FIf9naqEhsJ/QU8XjcDL300t4DzhvxwIb1a9+yQCGBjWXW4ZCTlw6C4t+JEAcffLABmAyQAwBMMgSPLBbtdlRVEJE171ZOKGxsPr4mCFK1zKaO2dRo7ctkskivqX6aB19SCHjMLZLWtJSDcsKh6QCDQGSMsXX1jTeeOmTMia8nErpFaEptY0A6VWcA9pTBv/7Nl8tr3m9M+qP9QOcyW81MjuO4ii0KM3qyK8oSTBAWAMjwboezM6bHNJ55Zg+ubyxdZ7QFkUuAJEASkVvPHLQPTM/1iyvPJIARichv04x0zeOATr3eY2PWMglhjWE/0MfXNtTN7jdoyJwzho6NZHCi7ZoksVlkQ2m4dWJuSXT4E/XNzfcGftDJ+L4PZjhOSDmuU+Mqcbfjhq5Ic7dij2j/2MKvAUg1+T8OE7k2/SK0pRVga1Lm4K3zEGL8eG+DUvKLUDgsiUiy0UHg+zoITMm6utp5J547/M6JEyc62br0jhhANG4clcViubM/TLzga32en0xqBmuSwnUcJ8gJu7cdvM8+h855asqls6aVv58Rpj2vOzkeZwAwQq1OpQML2hqFAQiSYvU2MnoAoI7tCq8KOeohx1FLlBtypFLK6CAIgpRJBfryx2bOfyXyy2HtPc+zWwMWxSZooufZzxYufsSSODHTakJSOspRanGnLp1PmP3klGvL/3bzyv/QwxIbEc00qrlttc9GN51nvfAZXOcf7YjIMm8s3jOgFbOoE8KoXl1fzIQ/dosoDuDnHn5g/uwnJ48acFjfn3YoyCsNO+4bjhtySEjpp5KpwNr+Rug5F4y9tgM8jzevqImWaOeA8y4aFjDOSRMfUkghlRCf9+zWteSFSXe/U1xc5oCZEomEbkt32+6nfdpvxeNxk0gkdBrF3EHlKhYDEVnbu/fFfk5OfUchXJHZax6gOoRzhO3U8er2zz67mBGVtA20MxaLiWg0Kj3v4oaXppbHX58x9fh2BXmDHeWsklKFTOAnDeOIFatXTK9gFtHSUtGSJiJT7bJlZbHchqbGG7UfWCIikICScl2H/HanPXX/ncsjkZiqrCwPWhuXt4gAGIDYWbCqdQwmnjhxovPz80cOGnDeyFt+fu6IsuhFl3f0PG+b+Ax5nmVAdHn5+QUNvfc+Lplf8IwQYoMEApub++a6rp1LO739+p0MCMK2iy6e59mMs6VoNCqtZfHy1PLHu3Zsd0zIcd5XjhPWfippQP3vKx12SyY62rgnEUl7d/6qYdn5Qsrelo1lZuG4jijIyx39wmP3fVFcXOYkEp5um5lNRwDMLAGkN7kdiSTBDE7bgdYXvtP3O+nc4XtNnfX6+yk/eDqZSo5JpvyJK9evWXz64Iv6b5cJGVPU7eXnPs7/8L1ztLXTrOPW5H/yUb9OiTlxZghqPc6fbSa2xWVlzvTJ9y09cO/9TlZSLJRShf1k0vcD/fuzRvzm6JboqUgk+lsCkGz2hxpjmZisdBxBzK/OnDbp6UgkotrQ50Pp+BooKR12Sb9fDf7s+IFD1p4wcMi7vzh3xKnYhiMCABg4UA51CZlMD04rUvpYurOhyfefJoguBQU5h86/4YqiHl2LelnLC2qbkzMuujzW0fM83pYpJMByn6jLgGRjjCFm1po4um2z0xrgLhKJqPI7vZoO7TqeK4VoBkFYy7Ru/YabCUC8Tx/OmCDPDr/kui7amGJrNDEgBRHaF+TfCIAySUdrsX4CYPudPXiiZTGBmCsV0V3aaD9p+O+RQReej3QXw7cxdTrhorDif3HgN3/TFJ5UMXduPrwSHYux2F7VCp5nTx/+28OEVEflhtWQlx8u/5iOvM3GJ9719f499zqPGe2/WrHkV9nsdZv77lJtCTBA+uQaScn0HWu9iURCFxeXOc9PubsqFHLHO66rjPZ9C5x4+tCyflk6CABYuW71oSREPjNrKaUk8Ad/n/bgGy1MSetsvufZ04b8uq9QTllIyWHzn338/HnTH/Peeu7J4wWbaYHW5VfefnteJpGhLByBGNMblxz9WQ+n+YwU1HFXv1c4q6Jibr7nkd0WE7LQb+Cn9mLLpmvX7p/0iUbdsrIOoriszJl6761rdRCsSyaT+7QyORPE8HkX9jWdcUZ3A4C69+gxAdY0AkIyAw1NTWVAutaeTki0PoDSf9VCSriO+7y1jO1KzWYrW7ivb2o6y08l1776xKRHo9GoPOWUS0IAhKPcm0hQ/vvvfHgYAG7piOCRRUWFfP+q4+b0pPUnNlvZ9+qvts+EPhkVznXVxyDI5ctXnFQVj/vl5eVBZXl5cPLgMQe64XDHvLzcD3e4+YYGIsAiHOoGw6Fdhzd6FgBN+9vNK6VQr0ulpNEBfB2cFItNzE0kEloAAGvei9MGkQCGVPR2C8yjrQBLiogcEgLxeJybm+sIgFUUOBkmb32VlhrE5qrKa/rP7SWbS5pZ9r16ybaZkGnIks89MnEJrHlMMyafGB120WlDL/pJSenw0+oa6+ZYYz7+9cBTn0/7usRWNZkjEUWVlUHNcZGLOynnApmb+zCsBbeyXr6jlekYIceRs4UUYOYAEF0rv1hw8LeJGFFnZgswKWuMzc0JL2kpZa1ZmRZB5BfmTVduqLBk0LDLAdhE4pEkEaEhZWLWmC/nPD31nW3203glGrG5qvKqY+f1og1pTWjBBGzGhIwpE0fuU1xGsFN9Yyatq234yA/0S46UX4WUPLW0tNTfNLltaXYiihIJXXNc5OJO62vv3uC6D3T8uPIq3tk+p62sjBCzclXa2zEzCYkm7R+6kQHW2vzMloQgau4Qzq8FAK8NxZBsuPfSlIkfstU3BcR39jv7gtf7Dxo6+Zgzz/2CpBporc2JnHHB/mnINrL1rjyvREcymrA3NWxkwqRn3yiAR3azEJUB2LvuurL59Wceu1C5zjFCSNWxfeHv5z8ztd+c+KNfYxstIwxIQgvih9z7O3y0YGyFtTKT2e0SX5AVYra0iq0BiASDYSzvu5EBWpu09QFICDL77NvVblVkWmXzYmL+M4/9IUQoJSFgwREpxEf5rnuaVGK9dsS7keiQHyUSCb2t5CyR0YR/XNNvbi9qOLHZyL5/+TTn72OnfdQB48bRFnlCNCoRi4kVK1Z+CQCOECsYoD59ou7WJR+CAFNz7AmXdlpfe3ddyL2vw4cLfsPWyihgaTc0GPfu0jFFRBmol5BqSuZsZIDrqCSnn2m1saGPPl3m7jyGkHY8rz71cHz+9MdOmP/MY/u/8ezjA19+/MGX9+vR+wQlxcpA23dKzk53lm0zQ/ZKNMoWOJXX9Jvby6k/qVnl95uxuO50eJ7FuHlyMzFjeJ512xfkAIC2JgSAu3Sp3lLyM/H9uhMGnNWptnb8Bse5r92HC37LacnfLcQHAG10iwCLQSLdDy8AwBizMu0gSQshQ03NzfsCQAa32ClwJpqRSs6k6NnQcO9uhSdIoapTZN6JRIf8aLtMmFisEWNxTWm/N1BfbRuTKXd7D5Vap2sK24NLMtGaaW4+eoMxQft//uNitpZ2pdnZ2lq5ri6PGSQyzwiFwxs2MsAJOV9mjidYCIIf+JGWoeXOIb5xk0UM4/G4qSwvD6LRqJx6771r9+lWcLwUck2g7TsnDBz+47RD3kaG7JGdMf/TPJAQgsQuIxARpTQz4YorwhnC7xbiZ4v0bE1vEhJZONSR4uONDMjNCX2QmUziGK3h+0Epp1HPXXoiJCvtWSYokquM9ef+asyYIsBj3gYGlOvo3VH0SduAwsLvpZ6hjTkm81hljU526tT53Y0MKD5twEICLxVCSGuMZoifnj589MkbTckuZkIkFlNT7713LfupCxnUc+WKdb0A8Lhx4wg/sJVIJAwzkx8EZxitIZUiJdXbT917+zdATIhIJKa80lLfdUPPSqVARMZag4b6Rk8QfScztM2cAbAAU4phjNaWSWj8AFdGeHngiIsHMEQfa3QgpaK83PBkBhCJQIj+/dMxcm5BziRmq8HsGB0YzTjqxNJhF2dBpd1gAdgak+6GTjvBH9yqrq4mAmFtbW3MWsMkpRSwi48e0O9pAJRIeCbd1x+NypcmP7DQdeTz0nEFkbCBH5imlP+/Zw8bW1xZmYZXdzkLhPjBDuMrLitzEomEPun8kaM083EmCALHcUV+fv4N3ogRyQwWlk7tY+lsjYqKulxDxEkGCWKGMSZUU1c7/dzRl+2z+zThh0n8yvLy4NShZUc2NCcnaN/3lRtyJeGVmY89+FRLKEa0ALZE/L67vsgLh69xQyEJsLXGGm1s76+ra147deioA7Ka8EOcXrgrViwWE5FIRFWWlwenDB15xIbauhe0DkIgUlJQTY/u3UcwM7XE2NQm0Ukkol57csqE4wcOPYZD4fN1KhkYbcDM+9fVN71x6pCyspcfK382kUgA0aiMZrCOTMXpv3G2JyEWo2hVFcXTgmwA2FMuHH1OQ339Q8baQlg2Uinkh3PPefLe279JF/A9swUDsiETolE5qN+RI+Lz3u2kQuGTdCoZWGMRMHepbWiYUVI67JHOHdvfEn9g/KfxHy5hW6Ph6YkAnsdZOgy+7KoDv1lZfV1dXcOwwPcZRFY5SigpozOfeDCROUu9ScSntsCpKirsZUSpWCz2y3mLvnqMQuFBfirFzFYHvi+YMWzFytXnRs4Z9nzIVdPz2xW8d1xJ35W/P7e0ebvYxJ6lHztM/IQQmD17tpo8Y2aPNTU1RzcHwaCvlqz4JYPC2k/5QipXSRlIQee9Pv2xGdsap6a2kh8ymMkjShJwzonnDf8DrPmTYThGB9boIMVAGAhKA61L6+sb/OnTZlQfc+a564SQW6O0dlxXhZX6w8wnHnohGxv/p1F8XHrKFj/66Ky8KS88/oTvp7ZIkTf22BAJJVXBDX+bmMcWvUjKHGaGDnzLIO2Gw64S9FleKDTy5ccfenN7s+zUNpL09KAdgGY/+fBfzh419uXa2qabfCFOtswhowPoIPBBzGA4ZLkXCepljdmK5DPIWmhjO2dj47YUer7vtXbtN47WeoDhdLf2VtXDMnydShcarGWYwAfIVU5IAGxzQu74I/c+MHbbbdfWZiKebSaa24vtOQtFxCfdX0nAKWeOGDugrr5pZACczEQdswTeeGSAtwl8gXfxkIvdtXJz85gIentnUQiAEGmExlEOAXCJ7dpQ2H2+oCB3wnOT7vvnbLRuwsoOk6vsuSfP8/j5Kfe/BuC1MVfGir5a9c0xge//TFtzkDVU5AeBUEo6W9ogYQRBuY6zEti5OvP3uaSsswxaxMa2B4HBW2ncJRghsDbkOg1E8tNwTujtfYq6Jx64w6vGt4S3rekoaVV2m+0DjUajMg4g86DnMz9tBuP+E/OIcZ7HHoBRo0bVAzh2J8EfGUuH5a1GkbfGAIqlG6yweQPuRo4yU7S0VFRXV1OiqIiz7d47cK4/tDxBAFGKRDIzTtNTtYzXEuyKRkW2AIREwm6t005tjt7F43GTSayAFrNBN3fS8XQn2X/zskAcGyf0ELWUNCJgi+66TC3abiPhiIl4PG6EEBh22TX7DL/ihr2IMg2n/w89tHpliQ8hUHt037PqDj7sjrpDiv+4pm/JgVs7dakyIIaA59lTh5Zd0NjUfNXnS5YdRAQbOWfYhx0K826c4Xkz2zwRZU9ZixfLuYioSjTQ3Eg+908kDH17UIPmRSISLedQRYCW11QgKrsgbWYKihsIlQBH9wvVLfpsRmFdw4B11q4SMO06rKu5cc0hR4ylhR880FITVDQalXHPMydfMOq39U3N9wS+D2ssQIA2fKyx9uWzRowe6Hnec6ecckqoubn5O5ueqqoqEYlEbJIg/53CygDT4483brQKiS3CTcbmCdRm15S2PDtQmf5jdZV5IN+YE2vatyvp8t7b877+4x9znede+kunpH//hr6RBfRWYkFFNCpL43Gj4vG4Gfnbq3p8+vXXd/h+YIlgKUMYtkanUtZZt97cLQTNmDlzZmpXUuCI0wbWhCDtv6MuQIAKMZx1+x10AWutjTGUk5trzd7dZ7d/5ZV1AFBzzDE9C2rq+tY3NzNJSWwM5+bkUFPnwrc6v/PO18xM6396xAl5dQ1FDVnH4ErHDYIRTWHn6i7vvjmPAUWe1wSiKzYc0Cdq1q//DYCR0YxzVgCwYt36EpAIgVgD1NIxO7CWtTE9f146YrKUYhUzi+9+MC89aTcIgq7Nvi9Y6++tzjAvywAhvggL0RhYM025DiQcKCKk1jX9AsBrAECaTnfDoYkhR0EiHXXkSImmpB0F4KHPJ0xwO4PucfPzDgkxQxDBWkbYGuicvEXcp4/7ee/exMuWCaqq8n3HXSaYf5SJingjA4RAR94WAEVE1lqub2ocKoj0rggm06cliEEwSohFnbt3Ww0A48aNY8/zdisDSjImpeM7rz/acFr0FTcPYCmZTIjWNa/VPV98sSZ7bcfTT5rUtGrVS5JDMokkwgijiVKmU7duK/HPf+CAyy5LrRk5sm9zONzR15rDCCNwrQxeS3zIdfUD6ZOql1FVBQBYdscdObnlU45IKmd82pdECIlEhgFSfEiAAMNulvcxM6xSUuzTe9+flg066YuPPvpIHnrooZv4gc8+K6BvOoQJjWtEx649OVxUZw+or98hqwoKCqi4uFhnG6mIvt8jr/l/j6/arplKBx1fb++aLpMn1wOob/l/NYcVX98p6d9d2+fw1bpduyetn+ycM3Hy7USUCvcqmsCLQOMypy4VEBNXjej/1rh7HvqHdUJH6cD3QZlQia11w7luSImKJ+655V9P3HMLAOitoyP8HU3y95+oMUDjWnRgjtukOy5tJjf/nVgkorwWjpkzRZlvbdw8QYnEPesOKc53tX+Ts3btDYoIgVKf1hYUDOgxa9ZKBoSXjYIQA0pKSvTQS6+JLl+58jkhw4dnUU0hBUJKzDlqv4PGzInFRCydHW+6qcyXJUTGv9Nrue/+NIdQu/DK594hSk9Dgdcqqf63ZMmbd8R5m3xETEQ4ZfDoE5nsoZZNbY5Uc71HJi5Bi/Z1yhRlWiZoMUB0XFh564qhQx8s+mDhAX5ublN+5TsfwphsnmC/zQM8zwJMUyfQsjsqKvq+9uJr5/mpoC8AHc4Jz3lxyn1PZ0wDeZsTKsaCbiTb889v3fppo3MN2KBJOOhx8xmfH3xzyeBF19N7GSbsOflDJif65fCxe62vr3+stqH+hKyONLBtHHD+iL/MfmLKrbydwbKZWUOSpk5dC+Dt7WXCKgtbgJmuJGoGMCXzk/7k4fu3biIqKiRKyez15zf+lMzpcE1+sOHaLhLTN7DfZQNCd6/lvFmH3/T6gf+8ATWIVkjESzfiSFs9a9zyhZjT3fKZTrm1zY1tgrKZmRCLiTVVVaItWXwsnaNQrzvuyHnvjfefN4zDtZ/SaZiBAVBeSplbBpw3fOWrnvfI9uBmAkx6wkpUAH0Y8Hj7WFBGylueC8t8kc6W09DTRDTRioX5iU9q/5DTXHP7l388/rYv059+fsnUd0qeWipq6oVTpkA36XgL3IiI1abQCcBA0FKaiFikVY4BYMaFRzV3u/EtbXnHpooBrZTTCM+zVW0c+pc1QSepgtOYxOE6lfSJyG1hsEwqmSQr5R8rKiqeKC0tDXZs4tpWD+BWfQ3UuLRGLPs6tZcTynW6umZmXmzhxtbxu4ceUtf1T/Neb3Rz/9zrr5VjHBuM+fzaY14CgB/f/Ob5vpP3v5RsJEsgAbII5ZEbNP3ls+uPvQ8AfnTLW2c2Ufgu+E0EZtHrxjcIBd1VyKyU9dvZVsdQodLQ6ptVqx846rToOCYI4tb7l4xu8oa6hu4ALBGczSgqwExa6973PzuzO4ClOzHjuu31gK0wgOEB+xc5q5Z+2YRqXxcv8Y6ckzU1zDHR7aacAwOt/xFYfNQtR1Tj2wRoeX3KvBQ0B5ZAgsHW4ZDs4ojF2WtcwupabeelksYKwcJasvnOhoYfdwvNfSMdamw+OIMBYJ/D91n15Udf/Mm33AtgBW5bXJsJe1gSipmoPdutTlJhCLIhEmYXBQI7uTLE7unNn+yrnGEdHP/0K9u5s6cmm9ovbQiP94U6/wBH957/+6OW72n43GkXlpXUNjTN8ZMpP6MFWToFQkpHCvH+GzOm/SzzpQ/fKcDY+X7PiqjFuJg4ott+F7+/ZnnXOtHh5T+urKkj4RRCCp1vG8+d//vjlyO20MW4g78d8hGLCaD/Vhxjf7sxWtrWNeP673Ai7nftYV1TVCR+tm/3+fMWLv475eSclko2b/zKVyGlI6VCYV7oWiKyGSf8b9KAFsmKAPCT29/rvyHgY8NSrv2R0/DCrCsiK/e4ELQFTWKxe/Lmf7LgzpSfOpcZhcwMqdQneeHwdbMen/TcfxA8v3Ec/JYmas9dG98nOurKfc8aefHpvxw+5vjx48eHvtXQXbP+D22cYtAQYGnQAAAAAElFTkSuQmCC" alt="PestConnect"></div>
       <div style="min-width:0;">
         <div class="topbar-title" id="pageTitle">PestConnect Skeneris</div>
-        <div class="topbar-sub" id="statusSub">Paleidžiama kamera...</div>
+        <div class="topbar-sub" id="statusSub">Ruošiama kamera...</div>
       </div>
     </div>
-    <span class="count-pill" id="topCountPill">0 vnt.</span>
+    <span class="count-pill" id="topCountPill">0 / 20</span>
   </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
   <div class="viewport" id="viewport" onclick="handleViewportTap(event)">
     <video id="video" playsinline muted autoplay></video>
@@ -209,15 +252,11 @@
 
     <div class="toast-banner" id="scanToast"></div>
 
-    <div class="cam-tools" onclick="event.stopPropagation()">
-      <button type="button" class="tool-btn hidden" id="torchBtn" onclick="toggleTorch()" title="Žibintuvėlis">🔦</button>
-      <button type="button" class="tool-btn hidden" id="switchCamBtn" onclick="switchCamera()" title="Perjungti objektyvą">🔄</button>
-      <button type="button" class="tool-btn" id="soundBtn" onclick="toggleSound()" title="Garsas">🔊</button>
-    </div>
+    <button type="button" class="torch-btn hidden" id="torchBtn" onclick="event.stopPropagation(); toggleTorch();" title="Žibintuvėlis">🔦</button>
 
     <div class="reticle-wrap">
       <div class="reticle" id="reticle"></div>
-      <div class="scan-hint">Nukreipkite į QR arba BAR kodą (~15 cm)</div>
+      <div class="scan-hint">Nukreipkite į QR arba BAR kodą</div>
     </div>
 
     <div class="zoom-controls" id="zoomControls" onclick="event.stopPropagation()">
@@ -225,33 +264,49 @@
       <button type="button" class="zoom-btn" id="zoom-2" onclick="setZoomLevel(2)">2x</button>
       <button type="button" class="zoom-btn" id="zoom-3" onclick="setZoomLevel(3)">3x</button>
     </div>
+
+    <div class="limit-overlay" id="limitOverlay" onclick="event.stopPropagation()">
+      <div style="font-size:2.8rem; margin-bottom:8px;">✅</div>
+      <h3 style="margin:0 0 6px 0; font-size:1.15rem;">Pasiektas 20 vnt. limitas</h3>
+      <p style="margin:0; font-size:0.86rem; color:#475569; max-width:290px; line-height:1.45;">
+        Spauskite mygtuką apačioje, kad perkeltumėte kodus į formą. Tada galėsite skenuoti kitą partiją.
+      </p>
+    </div>
   </div>
 
   <div class="drawer">
+    <div class="last-card" id="lastCard">
+      <div style="min-width:0;">
+        <div class="last-label">✓ Paskutinis nuskenuotas</div>
+        <div class="last-code" id="lastCodeText">-</div>
+      </div>
+      <button type="button" class="undo-btn" onclick="undoLastScanned()">↩ Atšaukti</button>
+    </div>
+
     <div class="manual-box">
       <input type="text" id="manualCodeInp" placeholder="Įvesti kodą ranka (jei lipdukas pažeistas)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addManualCode();}">
       <button type="button" onclick="addManualCode()">+</button>
     </div>
 
     <div class="scanned-list" id="scannedList">
-      <div style="text-align:center; color:#94a3b8; font-size:0.8rem; padding:8px 0;">Nuskenuoti kodai atsiras čia</div>
+      <div style="text-align:center; color:#64748B; font-size:0.8rem; padding:6px 0;">Nuskenuoti kodai atsiras čia</div>
     </div>
 
     <button type="button" class="done-btn" id="doneBtn" onclick="finishScanning()">
-      Baigti ir perkelti (0)
+      Baigti ir perkelti (0 / 20)
     </button>
   </div>
 </div>
 
 <div class="backup-overlay" id="backupOverlay">
   <div class="backup-card">
-    <h3 style="margin:0 0 8px 0;">Kodai saugiai išsaugoti</h3>
-    <p style="font-size:0.84rem; color:#cbd5e1; margin:0;">
+    <h3 style="margin:0 0 8px 0; color:#0B2545;">Kodai saugiai paruošti</h3>
+    <p style="font-size:0.84rem; color:#475569; margin:0; line-height:1.45;">
       Nukopijuokite šį sąrašą, grįžkite į Dezinfa PestConnect langą ir paspauskite „📋 Įklijuoti nuskenuotus kodus“.
     </p>
     <textarea id="backupTextarea" class="backup-textarea" readonly></textarea>
     <button type="button" class="done-btn" onclick="copyBackupCodes()">📋 Kopijuoti visus kodus</button>
-    <button type="button" onclick="window.close()" style="margin-top:10px; background:transparent; border:1px solid rgba(255,255,255,0.25); color:#fff; width:100%; padding:10px; border-radius:8px; cursor:pointer;">Uždaryti langą</button>
+    <button type="button" onclick="window.close()" style="margin-top:10px; background:#F1F5F9; border:1px solid #CBD5E1; color:#334155; width:100%; padding:10px; border-radius:8px; font-weight:700; cursor:pointer;">Uždaryti langą</button>
   </div>
 </div>
 
@@ -260,55 +315,111 @@
 <script>
   const params = new URLSearchParams(window.location.search);
   const SESSION_ID = params.get('session') || 'default';
+  const SCAN_MODE = params.get('mode') || 'inventory';
   const TITLE = params.get('title') || 'PestConnect Skeneris';
   const STORAGE_KEY = 'pc_scanner_backup_' + SESSION_ID;
+  const MAX_BATCH_LIMIT = 20;
+  const MIN_CODE_LEN = 6;
+
   document.getElementById('pageTitle').textContent = TITLE;
 
-  // Tik realiai naudojami formatai — greitesnis ir tikslesnis dekodavimas
-  const TARGET_FORMATS = [
-    'qr_code', 'code_128', 'code_39', 'code_93', 'data_matrix', 'ean_13', 'ean_8', 'itf', 'upc_a', 'upc_e'
-  ];
+  // Tik realiai reikalingi formatai (be triukšmingų trumpųjų 1D formatų)
+  const TARGET_FORMATS = ['qr_code', 'code_128', 'code_39', 'data_matrix', 'ean_13'];
+  const TWO_D_FORMATS = new Set(['qr_code', 'data_matrix', 'aztec', 'pdf417']);
 
   let scannedCodes = [];
+  const scannedSet = new Set();     // O(1) <0.01ms tikrinimas šios sesijos kodams
+  const blockedFormSet = new Set(); // O(1) <0.01ms tikrinimas ankstesnių sesijų formos kodams
+  const blockedDbSet = new Set();   // O(1) <0.01ms tikrinimas jau pajamuotiems DB kodams
+
   let stream = null;
   let videoTrack = null;
   let torchOn = false;
-  let soundEnabled = true;
-  let backCameras = [];
-  let currentCamIdx = 0;
+  let wakeLockRef = null;
 
   let hwZoomCap = null;
   let currentZoomLevel = 1;
   let digitalZoomFactor = 1;
 
-  // Vienas aktyvus variklis (niekada nebeužkemša UI gijos):
-  //   'native' -> Aparatinis Google ML Kit / Apple Vision (Android Chrome)
-  //   'worker' -> ZXing-C++ WebAssembly fono Web Worker gijoje (iOS Safari / Firefox / kt.)
-  //   'main-wasm' -> Atsarginis WASM pagrindinėje gijoje (jei naršyklė blokuotų module worker)
+  // Dekodavimo būsena + Watchdog apsauga
   let activeEngine = 'none';
+  let engineReady = false;
   let nativeDetector = null;
   let scanWorker = null;
   let mainWasmDetector = null;
 
   let scanningActive = false;
   let decodeInFlight = false;
+  let decodeStartedAt = 0;
+  let workerTimeouts = 0;
+  let schedulerTimer = null;
   let frameTick = 0;
-  let lastSeenCode = '';
-  let lastSeenTime = 0;
+
+  // 2-kadrų 1D patvirtinimas ir apsauga nuo non-stop pypsėjimo ties tuo pačiu lipduku
+  let pauseUntil = 0;
+  let pending1D = { code: '', time: 0 };
+  let holdCode = '';
+  let holdLastSeen = 0;
+
   let toastTimer = null;
   let focusTimer = null;
   let audioCtx = null;
 
+  // Atkuriame sesijos kodus (jei ekranas persikrovė)
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) scannedCodes = parsed;
+      if (Array.isArray(parsed)) {
+        parsed.slice(0, MAX_BATCH_LIMIT).forEach(c => {
+          const clean = String(c || '').trim();
+          if (clean && !scannedSet.has(clean.toUpperCase())) {
+            scannedCodes.push(clean);
+            scannedSet.add(clean.toUpperCase());
+          }
+        });
+      }
     }
   } catch (e) {}
 
   function persistSessionCodes() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(scannedCodes)); } catch (e) {}
+  }
+
+  // Klausomės sinchronizacijos iš PestConnect.html (ankstesnių sesijų ir DB kodai)
+  window.addEventListener('message', (event) => {
+    const d = event && event.data;
+    if (!d || d.type !== 'PESTCONNECT_SYNC_BLOCKED') return;
+    if (d.session && SESSION_ID && d.session !== SESSION_ID) return;
+
+    if (Array.isArray(d.formCodes)) {
+      d.formCodes.forEach(c => {
+        const u = String(c || '').trim().toUpperCase();
+        if (u) blockedFormSet.add(u);
+      });
+    }
+    if (Array.isArray(d.dbCodes)) {
+      d.dbCodes.forEach(c => {
+        const u = String(c || '').trim().toUpperCase();
+        if (u) blockedDbSet.add(u);
+      });
+    }
+  });
+
+  function notifyOpenerReady() {
+    if (window.opener && !window.opener.closed) {
+      try {
+        window.opener.postMessage({ type: 'PESTCONNECT_SCANNER_READY', session: SESSION_ID }, '*');
+      } catch (e) {}
+    }
+  }
+
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator && !document.hidden) {
+        wakeLockRef = await navigator.wakeLock.request('screen');
+      }
+    } catch (e) {}
   }
 
   function unlockAudio() {
@@ -320,34 +431,47 @@
   document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
   document.addEventListener('click', unlockAudio, { once: true });
 
-  function toggleSound() {
-    soundEnabled = !soundEnabled;
-    document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
-    unlockAudio();
-  }
-
-  function triggerHapticAndSound(isDup) {
-    // Haptic vibracija (veikia Android įrenginiuose, kai sistemoje neįjungtas tylus / be vibracijos režimas)
+  function triggerFeedback(kind) {
+    // kind: 'ok' | 'dup' | 'err' | 'done'
     if (typeof navigator.vibrate === 'function') {
-      try { navigator.vibrate(isDup ? [30, 40, 30] : 60); } catch (e) {}
+      try {
+        if (kind === 'ok') navigator.vibrate(55);
+        else if (kind === 'done') navigator.vibrate([60, 50, 90]);
+        else navigator.vibrate([35, 45, 35]);
+      } catch (e) {}
     }
 
-    if (!soundEnabled) return;
     try {
       unlockAudio();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = isDup ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(isDup ? 340 : 1260, now);
-      if (!isDup) osc.frequency.exponentialRampToValueAtTime(1680, now + 0.055);
-      gain.gain.setValueAtTime(0.16, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + (isDup ? 0.14 : 0.085));
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + (isDup ? 0.15 : 0.095));
+
+      if (kind === 'ok') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1240, now);
+        osc.frequency.exponentialRampToValueAtTime(1640, now + 0.055);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.095);
+      } else if (kind === 'done') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1320, now + 0.09);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.25);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.15);
+      }
     } catch (e) {}
   }
 
@@ -357,27 +481,25 @@
     el.className = 'toast-banner ' + cls;
     el.style.display = 'block';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 1900);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 1850);
   }
 
   function flashReticle(cls) {
     const r = document.getElementById('reticle');
+    r.classList.remove('flash-ok', 'flash-dup', 'flash-err');
+    void r.offsetWidth;
     r.classList.add(cls);
-    setTimeout(() => r.classList.remove(cls), 240);
+    setTimeout(() => r.classList.remove(cls), 260);
   }
 
   /**
-   * Sukuria foninį Web Worker su ZXing-C++ WebAssembly (ir jsQR atsarga),
-   * kad kameros dekodavimas NIEKADA nestabdytų mygtukų ir vaizdo.
+   * Foninis ZXing-C++ WebAssembly Worker (niekada nestabdo pagrindinės UI gijos)
    */
   function startWasmWorker() {
     return new Promise((resolve) => {
       let settled = false;
-      const done = (ok) => {
-        if (!settled) { settled = true; resolve(ok); }
-      };
-
-      const timer = setTimeout(() => done(false), 6000);
+      const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
+      const timer = setTimeout(() => done(false), 6500);
 
       try {
         const workerSrc = `
@@ -386,26 +508,23 @@
           let jsQrFn = null;
 
           async function initWorker() {
-            const urls = [
+            for (const u of [
               'https://cdn.jsdelivr.net/npm/barcode-detector@3/dist/es/ponyfill.min.js',
               'https://cdn.jsdelivr.net/npm/barcode-detector@2/dist/es/ponyfill.min.js'
-            ];
-            for (const u of urls) {
+            ]) {
               try {
                 const mod = await import(u);
                 if (mod && mod.BarcodeDetector) {
                   detector = new mod.BarcodeDetector({ formats: FORMATS });
-                  // Sušildome WASM modulį iš anksto su mažu tuščiu kadru
                   try {
-                    const warmup = new ImageData(new Uint8ClampedArray(16 * 16 * 4), 16, 16);
-                    await detector.detect(warmup);
-                  } catch (wErr) {}
+                    const warm = new ImageData(new Uint8ClampedArray(16 * 16 * 4), 16, 16);
+                    await detector.detect(warm);
+                  } catch (w) {}
                   self.postMessage({ type: 'READY', ok: true });
                   return;
                 }
               } catch (e) {}
             }
-            // Atsarginis QR variklis, jei WASM nepasikrautų
             try {
               const qrMod = await import('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/+esm');
               jsQrFn = qrMod.default || qrMod;
@@ -420,12 +539,10 @@
           self.onmessage = async (ev) => {
             const msg = ev.data;
             if (!msg) return;
-            if (msg.type === 'INIT') {
-              await initWorker();
-              return;
-            }
+            if (msg.type === 'INIT') { await initWorker(); return; }
             if (msg.type === 'DECODE') {
               let found = null;
+              let fmt = '';
               try {
                 const data = new Uint8ClampedArray(msg.buffer);
                 const imgData = new ImageData(data, msg.width, msg.height);
@@ -433,38 +550,34 @@
                   const res = await detector.detect(imgData);
                   if (res && res.length > 0 && res[0].rawValue) {
                     found = res[0].rawValue;
+                    fmt = res[0].format || '';
                   }
                 } else if (jsQrFn) {
                   const r = jsQrFn(data, msg.width, msg.height, { inversionAttempts: 'dontInvert' });
-                  if (r && r.data) found = r.data;
+                  if (r && r.data) { found = r.data; fmt = 'qr_code'; }
                 }
               } catch (e) {}
-              self.postMessage({ type: 'RESULT', code: found });
+              self.postMessage({ type: 'RESULT', code: found, format: fmt });
             }
           };
         `;
 
         const blob = new Blob([workerSrc], { type: 'application/javascript' });
-        const workerUrl = URL.createObjectURL(blob);
-        const w = new Worker(workerUrl, { type: 'module' });
+        const w = new Worker(URL.createObjectURL(blob), { type: 'module' });
 
         w.onmessage = (ev) => {
           const msg = ev.data;
           if (!msg) return;
           if (msg.type === 'READY') {
             clearTimeout(timer);
-            if (msg.ok) {
-              scanWorker = w;
-              done(true);
-            } else {
-              w.terminate();
-              done(false);
-            }
+            if (msg.ok) { scanWorker = w; workerTimeouts = 0; done(true); }
+            else { w.terminate(); done(false); }
             return;
           }
           if (msg.type === 'RESULT') {
             decodeInFlight = false;
-            if (msg.code) handleDetectedCode(msg.code);
+            workerTimeouts = 0;
+            if (msg.code) processRawDetection(msg.code, msg.format || '');
           }
         };
 
@@ -482,11 +595,7 @@
     });
   }
 
-  /**
-   * Pasirenka VIENĄ greičiausią dekodavimo variklį konkrečiam telefonui
-   */
   async function initBestEngine() {
-    // 1. Aparatinis BarcodeDetector (Android Chrome — greičiausias, nenaudoja UI gijos)
     if ('BarcodeDetector' in window) {
       try {
         const sup = await window.BarcodeDetector.getSupportedFormats();
@@ -494,19 +603,19 @@
         if (fmts.includes('qr_code') && fmts.includes('code_128')) {
           nativeDetector = new window.BarcodeDetector({ formats: fmts });
           activeEngine = 'native';
+          engineReady = true;
           return;
         }
       } catch (e) { nativeDetector = null; }
     }
 
-    // 2. ZXing-C++ WebAssembly atskiroje Web Worker gijoje (iOS Safari, Firefox, kt.)
-    const workerOk = await startWasmWorker();
-    if (workerOk) {
+    const ok = await startWasmWorker();
+    if (ok) {
       activeEngine = 'worker';
+      engineReady = true;
       return;
     }
 
-    // 3. Atsarginis WASM pagrindinėje gijoje (jei senesnė naršyklė nepalaiko module worker)
     for (const u of [
       'https://cdn.jsdelivr.net/npm/barcode-detector@3/dist/es/ponyfill.min.js',
       'https://cdn.jsdelivr.net/npm/barcode-detector@2/dist/es/ponyfill.min.js'
@@ -516,6 +625,7 @@
         if (mod && mod.BarcodeDetector) {
           mainWasmDetector = new mod.BarcodeDetector({ formats: TARGET_FORMATS });
           activeEngine = 'main-wasm';
+          engineReady = true;
           return;
         }
       } catch (e) {}
@@ -538,14 +648,23 @@
     } catch (e) {}
   }
 
-  async function startCamera(deviceId) {
+  async function startCamera() {
+    if (scannedCodes.length >= MAX_BATCH_LIMIT) {
+      updateLimitOverlay();
+      return;
+    }
     stopCamera();
     try {
-      const videoConstraint = deviceId
-        ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } }
-        : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } };
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          facingMode: { ideal: 'environment' },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+          frameRate: { ideal: 30 }
+        }
+      });
 
-      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: videoConstraint });
       const video = document.getElementById('video');
       video.srcObject = stream;
       await video.play();
@@ -564,29 +683,22 @@
         applyZoomNow(currentZoomLevel);
       }, 350);
 
-      if (backCameras.length === 0 && navigator.mediaDevices.enumerateDevices) {
-        const devs = await navigator.mediaDevices.enumerateDevices();
-        const vids = devs.filter(d => d.kind === 'videoinput');
-        const rears = vids.filter(d => /back|rear|environment|wide|macro|tele/i.test(d.label));
-        backCameras = rears.length > 0 ? rears : vids;
-        if (backCameras.length > 1) {
-          document.getElementById('switchCamBtn').classList.remove('hidden');
-        }
-      }
+      document.getElementById('statusSub').textContent = engineReady
+        ? 'Paruošta • Skenuokite kodus'
+        : 'Ruošiamas skenerio variklis...';
 
-      document.getElementById('statusSub').textContent = 'Skenuokite kodus iš eilės';
       scanningActive = true;
-      startScanScheduler();
-
+      startScanLoop();
     } catch (err) {
       document.getElementById('statusSub').textContent = 'Kamera nepasiekiama';
-      showToast('Nepavyko įjungti kameros. Suteikite leidimą naršyklėje arba įveskite kodą ranka.', 'toast-err');
+      showToast('Suteikite kameros leidimą arba įveskite kodą ranka.', 'toast-err');
     }
   }
 
   function stopCamera() {
     scanningActive = false;
     decodeInFlight = false;
+    if (schedulerTimer) { clearTimeout(schedulerTimer); schedulerTimer = null; }
     if (stream) {
       stream.getTracks().forEach(t => t.stop());
       stream = null;
@@ -595,7 +707,6 @@
   }
 
   function handleViewportTap(ev) {
-    // Vizualus fokusavimo žiedas ten, kur bakstelėjo vartotojas
     const vp = document.getElementById('viewport');
     const ring = document.getElementById('focusRing');
     if (vp && ring && ev) {
@@ -604,9 +715,8 @@
       ring.style.top = (ev.clientY - rect.top) + 'px';
       ring.classList.add('show');
       clearTimeout(focusTimer);
-      focusTimer = setTimeout(() => ring.classList.remove('show'), 450);
+      focusTimer = setTimeout(() => ring.classList.remove('show'), 420);
     }
-
     if (!videoTrack || !videoTrack.getCapabilities) return;
     try {
       const caps = videoTrack.getCapabilities();
@@ -630,12 +740,11 @@
     } catch (e) {
       torchOn = false;
       document.getElementById('torchBtn').classList.remove('active');
-      showToast('Šis įrenginys neleidžia valdyti žibintuvėlio naršyklėje.', 'toast-err');
+      showToast('Žibintuvėlio valdymas nepalaikomas šiame įrenginyje.', 'toast-err');
     }
   }
 
   function setZoomLevel(level) {
-    // Akimirksniu atnaujiname mygtuko būseną (0 ms uždelsimas)
     currentZoomLevel = level;
     [1, 2, 3].forEach(z => {
       const b = document.getElementById('zoom-' + z);
@@ -650,9 +759,7 @@
 
     if (videoTrack && hwZoomCap) {
       const hwTarget = Math.min(Math.max(level, hwZoomCap.min), hwZoomCap.max);
-      if (level > hwTarget + 0.05) {
-        digitalZoomFactor = level / hwTarget;
-      }
+      if (level > hwTarget + 0.05) digitalZoomFactor = level / hwTarget;
       video.style.transform = digitalZoomFactor > 1 ? `scale(${digitalZoomFactor.toFixed(2)})` : 'none';
       videoTrack.applyConstraints({ advanced: [{ zoom: hwTarget }] }).catch(() => {
         digitalZoomFactor = level;
@@ -665,23 +772,13 @@
     video.style.transform = level > 1 ? `scale(${level})` : 'none';
   }
 
-  function switchCamera() {
-    if (backCameras.length < 2) return;
-    currentCamIdx = (currentCamIdx + 1) % backCameras.length;
-    startCamera(backCameras[currentCamIdx].deviceId);
-  }
-
-  /**
-   * Tiksliai iškerpa skenavimo langelio (reticle) sritį.
-   * Nedidelis, bet labai ryškus kadras (maks. 820px) — greitas WASM dekodavimas be stabdymo.
-   */
-  function grabScanRegionCanvas(video, wider) {
+  function grabScanCanvas(video, wider) {
     const canvas = document.getElementById('workCanvas');
     const vw = video.videoWidth;
     const vh = video.videoHeight;
 
-    let fracW = wider ? 0.90 : 0.76;
-    let fracH = wider ? 0.62 : 0.42;
+    let fracW = wider ? 0.90 : 0.78;
+    let fracH = wider ? 0.58 : 0.40;
 
     if (digitalZoomFactor > 1) {
       fracW = Math.min(1, fracW / digitalZoomFactor);
@@ -693,8 +790,7 @@
     const sx = Math.floor((vw - sw) / 2);
     const sy = Math.floor((vh - sh) / 2);
 
-    const maxDim = 820;
-    const scale = Math.min(1, maxDim / Math.max(sw, sh));
+    const scale = Math.min(1, 860 / Math.max(sw, sh));
     canvas.width = Math.max(1, Math.floor(sw * scale));
     canvas.height = Math.max(1, Math.floor(sh * scale));
 
@@ -703,38 +799,57 @@
     return canvas;
   }
 
-  function startScanScheduler() {
-    const intervalMs = (activeEngine === 'native') ? 85 : (activeEngine === 'worker' ? 90 : 200);
+  function startScanLoop() {
+    if (schedulerTimer) { clearTimeout(schedulerTimer); schedulerTimer = null; }
 
-    const tick = async () => {
+    const step = async () => {
       if (!scanningActive) return;
 
+      const now = Date.now();
+
+      // Watchdog: jei kadro dekodavimas užstrigo > 1.5 sek., automatiškai atstatome
+      if (decodeInFlight && (now - decodeStartedAt) > 1500) {
+        decodeInFlight = false;
+        workerTimeouts++;
+        if (activeEngine === 'worker' && workerTimeouts >= 3) {
+          workerTimeouts = 0;
+          try { if (scanWorker) scanWorker.terminate(); } catch (e) {}
+          scanWorker = null;
+          startWasmWorker().then(ok => { if (!ok) activeEngine = 'none'; });
+        }
+      }
+
+      // Jei praėjo 1.2s be jokio kodo kadre -> išvalome „laikymo ant to paties lipduko“ būseną
+      if (holdCode && (now - holdLastSeen) > 1200) {
+        holdCode = '';
+      }
+
       const video = document.getElementById('video');
-      if (!decodeInFlight && video && video.readyState >= 2 && video.videoWidth > 0) {
+      if (engineReady && !decodeInFlight && now >= pauseUntil &&
+          video && video.readyState >= 2 && video.videoWidth > 0 &&
+          scannedCodes.length < MAX_BATCH_LIMIT) {
+
         frameTick++;
 
         if (activeEngine === 'native' && nativeDetector) {
           decodeInFlight = true;
+          decodeStartedAt = now;
           try {
-            // Kai aparatinis zoom arba 1x — skenuojame tiesiai video (0 CPU kopijų!)
-            const target = (digitalZoomFactor > 1)
-              ? grabScanRegionCanvas(video, false)
-              : video;
-            const res = await nativeDetector.detect(target);
+            const src = (digitalZoomFactor > 1) ? grabScanCanvas(video, false) : video;
+            const res = await nativeDetector.detect(src);
             if (res && res.length > 0 && res[0].rawValue) {
-              handleDetectedCode(res[0].rawValue);
+              processRawDetection(res[0].rawValue, res[0].format || '');
             }
           } catch (e) {} finally {
             decodeInFlight = false;
           }
         } else if (activeEngine === 'worker' && scanWorker) {
           decodeInFlight = true;
+          decodeStartedAt = now;
           try {
-            const wider = (frameTick % 4 === 0);
-            const canvas = grabScanRegionCanvas(video, wider);
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            // Zero-copy perdavimas į foninę giją
+            const canvas = grabScanCanvas(video, frameTick % 4 === 0);
+            const imgData = canvas.getContext('2d', { willReadFrequently: true })
+              .getImageData(0, 0, canvas.width, canvas.height);
             scanWorker.postMessage(
               { type: 'DECODE', width: canvas.width, height: canvas.height, buffer: imgData.data.buffer },
               [imgData.data.buffer]
@@ -744,11 +859,12 @@
           }
         } else if (activeEngine === 'main-wasm' && mainWasmDetector) {
           decodeInFlight = true;
+          decodeStartedAt = now;
           try {
-            const canvas = grabScanRegionCanvas(video, frameTick % 4 === 0);
+            const canvas = grabScanCanvas(video, frameTick % 4 === 0);
             const res = await mainWasmDetector.detect(canvas);
             if (res && res.length > 0 && res[0].rawValue) {
-              handleDetectedCode(res[0].rawValue);
+              processRawDetection(res[0].rawValue, res[0].format || '');
             }
           } catch (e) {} finally {
             decodeInFlight = false;
@@ -757,41 +873,114 @@
       }
 
       if (scanningActive) {
-        setTimeout(tick, intervalMs);
+        const delay = (activeEngine === 'main-wasm') ? 190 : 95;
+        schedulerTimer = setTimeout(step, delay);
       }
     };
 
-    setTimeout(tick, 120);
+    schedulerTimer = setTimeout(step, 100);
   }
 
-  function handleDetectedCode(raw) {
-    const code = String(raw || '').trim();
-    if (!code) return;
+  /**
+   * Apdoroja kameros nuskaitytą reikšmę su:
+   * - min. 6 simbolių filtru
+   * - 2 kadrų patvirtinimu 1D brūkšniniams kodams
+   * - tyla laikant ant to paties lipduko
+   */
+  function processRawDetection(rawVal, format) {
+    const code = String(rawVal || '').replace(/[\r\n\t\x00-\x1F]/g, '').trim();
+    if (code.length < MIN_CODE_LEN) return;
 
     const now = Date.now();
-    if (code === lastSeenCode && (now - lastSeenTime) < 1700) return;
-    lastSeenCode = code;
-    lastSeenTime = now;
+    const upper = code.toUpperCase();
 
-    if (scannedCodes.some(c => c.toUpperCase() === code.toUpperCase())) {
-      triggerHapticAndSound(true);
+    // Jei kamera vis dar laikoma ant to paties lipduko -> tyliai atnaujiname laiką, nepypsime non-stop
+    if (upper === holdCode) {
+      holdLastSeen = now;
+      return;
+    }
+
+    // 1D brūkšniniams kodams reikalaujame 2 identiškų kadrų iš eilės per 900 ms
+    const is2D = TWO_D_FORMATS.has(String(format || '').toLowerCase());
+    if (!is2D) {
+      if (pending1D.code !== upper || (now - pending1D.time) > 900) {
+        pending1D = { code: upper, time: now };
+        return;
+      }
+      pending1D = { code: '', time: 0 };
+    }
+
+    holdCode = upper;
+    holdLastSeen = now;
+    acceptSerialCode(code, false);
+  }
+
+  /**
+   * Momentinis (<0.1ms) dublikatų tikrinimas ir pridėjimas (iš kameros arba rankiniu būdu)
+   */
+  function acceptSerialCode(rawCode, isManual) {
+    const code = String(rawCode || '').trim();
+    if (!code) return;
+
+    if (scannedCodes.length >= MAX_BATCH_LIMIT) {
+      triggerFeedback('dup');
+      showToast(`Pasiektas ${MAX_BATCH_LIMIT} vnt. limitas! Perkelkite kodus į formą.`, 'toast-dup');
+      return;
+    }
+
+    const upper = code.toUpperCase();
+
+    // 1. Dublikatas šioje sesijoje (<0.01ms)
+    if (scannedSet.has(upper)) {
+      triggerFeedback('dup');
       flashReticle('flash-dup');
       showToast('Jau nuskenuota: ' + code, 'toast-dup');
       return;
     }
 
-    scannedCodes.unshift(code);
-    persistSessionCodes();
-    triggerHapticAndSound(false);
-    flashReticle('flash-ok');
-    showToast('✓ ' + code, 'toast-ok');
-    renderList();
+    // 2. Dublikatas iš ankstesnės sesijos formoje (<0.01ms)
+    if (blockedFormSet.has(upper)) {
+      triggerFeedback('dup');
+      flashReticle('flash-dup');
+      showToast('Jau yra formos sąraše: ' + code, 'toast-dup');
+      return;
+    }
 
+    // 3. Pajamavime: dublikatas jau esantis DB registre (<0.01ms)
+    if (SCAN_MODE === 'receiving' && blockedDbSet.has(upper)) {
+      triggerFeedback('err');
+      flashReticle('flash-err');
+      showToast('Užblokuota — jau pajamuotas registre: ' + code, 'toast-err');
+      return;
+    }
+
+    // Sėkmingas pridėjimas
+    scannedCodes.unshift(code);
+    scannedSet.add(upper);
+    persistSessionCodes();
+
+    // 1 sek. rami pauzė po skenavimo kamera, kad spėtum perkelti prie kito įrenginio
+    if (!isManual) pauseUntil = Date.now() + 1000;
+
+    // Gyvas perdavimas į pagrindinį PestConnect langą
     if (window.opener && !window.opener.closed) {
       try {
         window.opener.postMessage({ type: 'PESTCONNECT_SCAN_ITEM', session: SESSION_ID, code: code }, '*');
       } catch (e) {}
     }
+
+    if (scannedCodes.length >= MAX_BATCH_LIMIT) {
+      triggerFeedback('done');
+      flashReticle('flash-ok');
+      showToast(`✓ Pasiektas limitas (${MAX_BATCH_LIMIT}/${MAX_BATCH_LIMIT})!`, 'toast-ok');
+      stopCamera();
+    } else {
+      triggerFeedback('ok');
+      flashReticle('flash-ok');
+      showToast('✓ ' + code, 'toast-ok');
+    }
+
+    renderList();
   }
 
   function addManualCode() {
@@ -799,27 +988,73 @@
     const val = inp.value.trim();
     if (!val) return;
     inp.value = '';
-    handleDetectedCode(val);
+    acceptSerialCode(val, true);
+  }
+
+  function undoLastScanned() {
+    if (scannedCodes.length === 0) return;
+    removeCode(0);
   }
 
   function removeCode(idx) {
-    scannedCodes.splice(idx, 1);
+    const removed = scannedCodes.splice(idx, 1)[0];
+    if (removed) {
+      scannedSet.delete(removed.toUpperCase());
+      if (holdCode === removed.toUpperCase()) holdCode = '';
+    }
     persistSessionCodes();
     renderList();
+    // Jei nukrito žemiau 20 vnt. limito — vėl paleidžiame kamerą
+    if (scannedCodes.length < MAX_BATCH_LIMIT && !stream) {
+      startCamera();
+    }
+  }
+
+  function updateLimitOverlay() {
+    const isFull = scannedCodes.length >= MAX_BATCH_LIMIT;
+    document.getElementById('limitOverlay').classList.toggle('show', isFull);
+    if (isFull) {
+      document.getElementById('statusSub').textContent = 'Partija pilna — perkelkite kodus';
+    }
   }
 
   function renderList() {
-    const el = document.getElementById('scannedList');
-    document.getElementById('topCountPill').textContent = `${scannedCodes.length} vnt.`;
-    document.getElementById('doneBtn').textContent = `Baigti ir perkelti (${scannedCodes.length})`;
+    const count = scannedCodes.length;
+    const isFull = count >= MAX_BATCH_LIMIT;
 
-    if (scannedCodes.length === 0) {
-      el.innerHTML = '<div style="text-align:center; color:#94a3b8; font-size:0.8rem; padding:8px 0;">Nuskenuoti kodai atsiras čia</div>';
+    const pill = document.getElementById('topCountPill');
+    pill.textContent = `${count} / ${MAX_BATCH_LIMIT}`;
+    pill.classList.toggle('full', isFull);
+
+    const fill = document.getElementById('progressFill');
+    fill.style.width = `${Math.min(100, (count / MAX_BATCH_LIMIT) * 100)}%`;
+    fill.classList.toggle('full', isFull);
+
+    const doneBtn = document.getElementById('doneBtn');
+    doneBtn.textContent = isFull
+      ? `Perkelti ${count} kodų į formą`
+      : `Baigti ir perkelti (${count} / ${MAX_BATCH_LIMIT})`;
+    doneBtn.classList.toggle('ready-full', isFull);
+
+    // Paskutinio nuskenuoto kodo kortelė
+    const lastCard = document.getElementById('lastCard');
+    if (count > 0) {
+      document.getElementById('lastCodeText').textContent = scannedCodes[0];
+      lastCard.classList.add('show');
+    } else {
+      lastCard.classList.remove('show');
+    }
+
+    updateLimitOverlay();
+
+    const el = document.getElementById('scannedList');
+    if (count === 0) {
+      el.innerHTML = '<div style="text-align:center; color:#64748B; font-size:0.8rem; padding:6px 0;">Nuskenuoti kodai atsiras čia</div>';
       return;
     }
     el.innerHTML = scannedCodes.map((c, idx) => `
       <div class="code-chip">
-        <span>${scannedCodes.length - idx}. ${c.replace(/[<>&"]/g, '')}</span>
+        <span>${count - idx}. ${c.replace(/[<>&"]/g, '')}</span>
         <button type="button" onclick="removeCode(${idx})">&times;</button>
       </div>
     `).join('');
@@ -871,15 +1106,30 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stopCamera();
-    } else if (!stream && document.getElementById('backupOverlay').style.display !== 'flex') {
-      startCamera(backCameras[currentCamIdx] ? backCameras[currentCamIdx].deviceId : null);
+    } else {
+      requestWakeLock();
+      if (!stream && scannedCodes.length < MAX_BATCH_LIMIT && document.getElementById('backupOverlay').style.display !== 'flex') {
+        startCamera();
+      }
     }
   });
 
   (async function boot() {
     renderList();
-    // Lygiagrečiai ruošiame variklį ir paleidžiame kamerą
-    await Promise.all([initBestEngine(), startCamera(null)]);
+    notifyOpenerReady();
+    requestWakeLock();
+
+    // Paleidžiame kamerą iškart, kad vartotojas matytų vaizdą,
+    // o skenavimas prasideda tik pilnai pasiruošus dekodavimo varikliui
+    const camPromise = startCamera();
+    await initBestEngine();
+    await camPromise;
+
+    if (scannedCodes.length < MAX_BATCH_LIMIT) {
+      document.getElementById('statusSub').textContent = engineReady
+        ? 'Paruošta • Skenuokite kodus'
+        : 'Dekoderis nepasiekiamas — naudokite rankinį įvedimą';
+    }
   })();
 </script>
 </body>
